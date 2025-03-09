@@ -9,7 +9,9 @@ High Voltage energy monitoring platform
 
 Datasheet is [here](https://www.monolithicpower.com/en/documentview/productdocument/index/version/2/document_type/Datasheet/lang/en/sku/MP2760GVT/document_id/9800/)
 
-This defaults to 500mA charge limit. To increase the charge limit use. NOTE: This needs to be a 16-bit word data write
+This defaults to 500mA charge limit. To increase the charge limit use the following i2c command.
+
+NOTE: This needs to be a 16-bit word data write
 
 ```
 sudo i2cset 0 0x5c 8 0x40 w
