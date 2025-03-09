@@ -5,6 +5,16 @@ High Voltage energy monitoring platform
 
 ![jq3_d](https://github.com/user-attachments/assets/d054a041-6508-4435-bce6-051d0551cf2d)
 
+## Battery Charge Controller [MP2760]
+
+Datasheet is [here](https://www.monolithicpower.com/en/documentview/productdocument/index/version/2/document_type/Datasheet/lang/en/sku/MP2760GVT/document_id/9800/)
+
+This defaults to 500mA charge limit. To increase the charge limit use. NOTE: This needs to be a 16-bit word data write
+
+```
+sudo i2cset 0 0x5c 8 0x40 w
+```
+
 ## GPIO I2C Expander (TCAL6416)
 
 TI TCAL6416 datasheet is [here](https://www.ti.com/product/TCAL6416)
