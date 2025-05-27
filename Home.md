@@ -10,6 +10,8 @@ This wiki provides details on Active Edge Solutions Ltd embedded linux support f
 
 [Edge GW](https://github.com/DynamicDevices/meta-dynamicdevices/wiki/Edge-GW-Board) - A flexible communications gateway for the Edge
 
+Raspberry Pi 4 - We support development on the Pi 4 using meta-dynamicdevices and the Foundries.io stack to get you going
+ 
 ## Security
 
 [Securing Edge Boards](https://github.com/DynamicDevices/meta-dynamicdevices/wiki/Securing-Edge-Boards)
