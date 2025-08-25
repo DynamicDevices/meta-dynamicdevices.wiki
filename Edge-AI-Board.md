@@ -1,8 +1,139 @@
 ## Edge AI Board
 
 **Board Type:** imx8mm-jaguar-sentai  
-**Platform:** NXP i.MX8MM  
-**Description:** AI audio STT and TTS development platform
+**Platform:** NXP i.MX8MM (Cortex-A53 quad-core)  
+**Description:** AI audio processing platform with TAS2563 dual codec, environmental sensors, radar, and wireless tri-radio support
+
+## Hardware Specifications
+
+### Wireless Module
+- **Module**: Quectel FGS060N (based on NXP IW612 chipset)
+- **Capabilities**: WiFi 6 (802.11ax) + Bluetooth 5.4 + 802.15.4 tri-radio
+- **WiFi**: 2.4/5 GHz dual-band 1x1 802.11ax  
+- **Bluetooth**: 5.4 with BLE support
+- **802.15.4**: For Zigbee, Thread, and Matter protocols
+
+### Audio System
+- **Audio Codec**: TAS2563 (I2C address 0x4C)
+- **Microphones**: Dual PDM microphones  
+- **Audio Processing**: Support for STT (Speech-to-Text) and TTS (Text-to-Speech)
+- **Audio Interface**: SAI3 (TDM Serial Audio Interface)
+
+### Sensors
+- **Radar**: BGT60TR13C presence detection sensor (SPI2 interface)
+- **Environmental**: SHT40-AD1F-R2 temperature & humidity (I2C 0x44)
+- **Motion**: LIS2DH12 accelerometer (I2C 0x19)
+- **Temperature**: STTS22H precision temperature sensor (I2C 0x3F)
+
+### User Interface
+- **LEDs**: 6x RGBW LEDs via LP5024 driver (I2C 0x28)
+- **Button**: Single tactile switch (GPIO4_IO6)
+
+### Power Management
+- **USB-C PD**: STUSB4500 controller (I2C 0x48) with programmable voltage selection
+- **Cellular**: Quectel LTE modem with power control
+
+### Connectivity
+- **Primary**: WiFi 6, Bluetooth 5.4, 802.15.4
+- **Cellular**: Optional Quectel LTE modem (USB interface)
+- **Programming**: USB-C with power delivery
+
+## Hardware Pin Mapping
+
+### WiFi SDIO Interface (USDHC1)
+| Function | i.MX8MM Pin | GPIO | Signal |
+|----------|-------------|------|--------|
+| Power Down | MX8MM_IOMUXC_NAND_DATA01_GPIO3_IO7 | GPIO3_IO7 | WIFI_PD# |
+| SDIO Interrupt | MX8MM_IOMUXC_NAND_DATA00_GPIO3_IO6 | GPIO3_IO6 | SD1_INT |
+| SDIO Clock | MX8MM_IOMUXC_SD1_CLK_USDHC1_CLK | - | USDHC1_CLK |
+| SDIO Command | MX8MM_IOMUXC_SD1_CMD_USDHC1_CMD | - | USDHC1_CMD |
+| SDIO Data[0-3] | MX8MM_IOMUXC_SD1_DATA[0-3]_USDHC1_DATA[0-3] | - | USDHC1_DATA[0-3] |
+| WLAN Reset | MX8MM_IOMUXC_SD1_RESET_B_USDHC1_RESET_B | - | WLAN_RST |
+| WLAN Wake Host | MX8MM_IOMUXC_SD1_DATA7_GPIO2_IO9 | GPIO2_IO9 | WL_WAKE_HOST |
+| Host Wake WLAN | MX8MM_IOMUXC_SD1_DATA4_GPIO2_IO6 | GPIO2_IO6 | WL_WAKE_DEV |
+
+### Bluetooth UART Interface (UART1)
+| Function | i.MX8MM Pin | GPIO | Signal |
+|----------|-------------|------|--------|
+| UART TX | MX8MM_IOMUXC_UART1_TXD_UART1_DCE_TX | - | UART1_TX |
+| UART RX | MX8MM_IOMUXC_UART1_RXD_UART1_DCE_RX | - | UART1_RX |
+| UART CTS | MX8MM_IOMUXC_UART3_RXD_UART1_DCE_CTS_B | - | UART1_CTS |
+| UART RTS | MX8MM_IOMUXC_UART3_TXD_UART1_DCE_RTS_B | - | UART1_RTS |
+| BT Reset | MX8MM_IOMUXC_NAND_DATA03_GPIO3_IO9 | GPIO3_IO9 | BT_RST# |
+| BT Wake Host | MX8MM_IOMUXC_NAND_DATA02_GPIO3_IO8 | GPIO3_IO8 | BT_WAKE_HOST |
+| Host Wake BT | MX8MM_IOMUXC_SD1_DATA5_GPIO2_IO7 | GPIO2_IO7 | BT_WAKE_DEV |
+
+### 802.15.4 SPI Interface (ECSPI1) 
+| Function | i.MX8MM Pin | GPIO | Signal |
+|----------|-------------|------|--------|
+| SPI Interrupt | MX8MM_IOMUXC_SAI2_RXC_GPIO4_IO22 | GPIO4_IO22 | ZB_INT |
+| SPI Chip Select | MX8MM_IOMUXC_ECSPI1_SS0_ECSPI1_SS0 | - | SPI1_SS0 |
+| SPI Clock | MX8MM_IOMUXC_ECSPI1_SCLK_ECSPI1_SCLK | - | SPI1_SCLK |
+| SPI MISO | MX8MM_IOMUXC_ECSPI1_MISO_ECSPI1_MISO | - | SPI1_MISO |
+| SPI MOSI | MX8MM_IOMUXC_ECSPI1_MOSI_ECSPI1_MOSI | - | SPI1_MOSI |
+| ZB Reset | MX8MM_IOMUXC_SD1_STROBE_GPIO2_IO11 | GPIO2_IO11 | ZB_RST# |
+
+### Audio TAS2563 Interface (SAI3, I2C2)
+| Function | i.MX8MM Pin | GPIO | Signal |
+|----------|-------------|------|--------|
+| Master Clock | MX8MM_IOMUXC_SAI3_MCLK_SAI3_MCLK | - | SAI3_MCLK |
+| Bit Clock | MX8MM_IOMUXC_SAI3_TXC_SAI3_TX_BCLK | - | SAI3_TXC |
+| Frame Sync | MX8MM_IOMUXC_SAI3_TXFS_SAI3_TX_SYNC | - | SAI3_TXFS |
+| TX Data | MX8MM_IOMUXC_SAI3_TXD_SAI3_TX_DATA0 | - | SAI3_TXD |
+| RX Data | MX8MM_IOMUXC_SAI3_RXD_SAI3_RX_DATA0 | - | SAI3_RXD |
+| Codec Shutdown | MX8MM_IOMUXC_SPDIF_RX_GPIO5_IO4 | GPIO5_IO4 | CODEC_SD# |
+| Codec Interrupt | MX8MM_IOMUXC_SPDIF_EXT_CLK_GPIO5_IO5 | GPIO5_IO5 | CODEC_IRQ# |
+| I2C Clock | MX8MM_IOMUXC_I2C2_SCL_I2C2_SCL | - | I2C2_SCL |
+| I2C Data | MX8MM_IOMUXC_I2C2_SDA_I2C2_SDA | - | I2C2_SDA |
+
+### Microphone PDM Interface (SAI1)
+| Function | i.MX8MM Pin | GPIO | Signal |
+|----------|-------------|------|--------|
+| PDM Clock | MX8MM_IOMUXC_SAI1_MCLK_PDM_CLK | - | PDM_CLK |
+| Mic 1 Data | MX8MM_IOMUXC_SAI1_RXD0_PDM_DATA0 | - | PDM_D0 |
+| Mic 2 Data | MX8MM_IOMUXC_SAI1_RXD1_PDM_DATA1 | - | PDM_D1 |
+
+### Radar BGT60TR13C Interface (SPI2)
+| Function | i.MX8MM Pin | GPIO | Signal |
+|----------|-------------|------|--------|
+| SPI Clock | MX8MM_IOMUXC_ECSPI2_SCLK_ECSPI2_SCLK | - | SPI2_SCLK |
+| SPI Chip Select | MX8MM_IOMUXC_ECSPI2_SS0_ECSPI2_SS0 | - | SPI2_SS0 |
+| SPI MOSI | MX8MM_IOMUXC_ECSPI2_MOSI_ECSPI2_MOSI | - | SPI2_MOSI |
+| SPI MISO | MX8MM_IOMUXC_ECSPI2_MISO_ECSPI2_MISO | - | SPI2_MISO |
+| Radar Interrupt | MX8MM_IOMUXC_SAI3_RXC_GPIO4_IO29 | GPIO4_IO29 | RADAR_IRQ |
+| Radar Reset | MX8MM_IOMUXC_SAI3_RXFS_GPIO4_IO28 | GPIO4_IO28 | RADAR_RST |
+
+### LED Driver LP5024 Interface (I2C3)
+| Function | i.MX8MM Pin | GPIO | Signal |
+|----------|-------------|------|--------|
+| LED Enable | MX8MM_IOMUXC_SAI1_RXD7_GPIO4_IO9 | GPIO4_IO9 | SLMB_3 |
+| I2C Clock | MX8MM_IOMUXC_I2C3_SCL_I2C3_SCL | - | I2C3_SCL |
+| I2C Data | MX8MM_IOMUXC_I2C3_SDA_I2C3_SDA | - | I2C3_SDA |
+
+### Sensors Interface (I2C3)
+| Function | i.MX8MM Pin | GPIO | Signal | Device |
+|----------|-------------|------|--------|---------|
+| Button Switch | MX8MM_IOMUXC_SAI1_RXD4_GPIO4_IO6 | GPIO4_IO6 | SLMB_0 | Switch |
+| Accelerometer INT1 | MX8MM_IOMUXC_SAI1_RXD5_GPIO4_IO7 | GPIO4_IO7 | SLMB_1 | LIS2DH12 |
+| Temperature INT | MX8MM_IOMUXC_SAI1_RXD6_GPIO4_IO8 | GPIO4_IO8 | SLMB_2 | STTS22H |
+| I2C Clock | MX8MM_IOMUXC_I2C3_SCL_I2C3_SCL | - | I2C3_SCL | All I2C3 devices |
+| I2C Data | MX8MM_IOMUXC_I2C3_SDA_I2C3_SDA | - | I2C3_SDA | All I2C3 devices |
+
+### Power Management STUSB4500 Interface (I2C1)
+| Function | i.MX8MM Pin | GPIO | Signal |
+|----------|-------------|------|--------|
+| USB Alert | MX8MM_IOMUXC_SAI2_RXFS_GPIO4_IO21 | GPIO4_IO21 | USB_ALERT# |
+| USB Reset | MX8MM_IOMUXC_SAI1_TXC_GPIO4_IO11 | GPIO4_IO11 | USB_RESET |
+| I2C Clock | MX8MM_IOMUXC_I2C1_SCL_I2C1_SCL | - | I2C1_SCL |
+| I2C Data | MX8MM_IOMUXC_I2C1_SDA_I2C1_SDA | - | I2C1_SDA |
+
+### LTE Modem Interface (USB)
+| Function | i.MX8MM Pin | GPIO | Signal |
+|----------|-------------|------|--------|
+| USB Data+ | USB2_DP | - | USB2_DP |
+| USB Data- | USB2_DN | - | USB2_DN |
+| Modem Reset | MX8MM_IOMUXC_SD1_DATA6_GPIO2_IO8 | GPIO2_IO8 | Modem Reset |
+| Modem Power | MX8MM_IOMUXC_NAND_CE0_B_GPIO3_IO1 | GPIO3_IO1 | FUL_CARD_POWER_OFF# |
 
 # Sound Support
 
