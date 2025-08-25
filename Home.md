@@ -6,6 +6,8 @@ This wiki provides details on Active Edge Solutions Ltd embedded linux support f
 
 [Edge AI](https://github.com/DynamicDevices/meta-dynamicdevices/wiki/Edge-AI-Board) - Smart AI backed audio processing at the Edge
 
+[Edge EInk](https://github.com/DynamicDevices/meta-dynamicdevices/wiki/Edge-EInk-Board) - Low-power e-ink display controller with advanced power management
+
 [Edge EV](https://github.com/DynamicDevices/meta-dynamicdevices/wiki/Edge-EV-Board) - Clean energy management at the Edge
 
 [Edge GW](https://github.com/DynamicDevices/meta-dynamicdevices/wiki/Edge-GW-Board) - A flexible communications gateway for the Edge

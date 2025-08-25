@@ -1,6 +1,8 @@
-## Edge AI
+## Edge AI Board
 
-AI audio STT and TTS development platform
+**Board Type:** imx8mm-jaguar-sentai  
+**Platform:** NXP i.MX8MM  
+**Description:** AI audio STT and TTS development platform
 
 # Sound Support
 
