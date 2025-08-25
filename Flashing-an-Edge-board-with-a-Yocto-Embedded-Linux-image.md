@@ -17,7 +17,7 @@ At this point you can run `uuu` with a specific script and specific build artifa
 You can use a command line such as this
 
 ```
-sudo mfgtool-files-imx8mm-jaguar-sentai/uuu full_image.uuu
+sudo mfgtool-files-imx8mm-edge-ai/uuu full_image.uuu
 ```
 
 The example `full_image.uuu` file would look like this
@@ -34,12 +34,12 @@ SDPV: jump
 FB: ucmd setenv fastboot_dev mmc
 FB: ucmd setenv mmcdev ${emmc_dev}
 FB: ucmd mmc dev ${emmc_dev} 1; mmc erase 0 0x2000
-FB: flash -raw2sparse all ../lmp-factory-image-imx8mm-jaguar-sentai.wic.gz/*
-FB: flash bootloader ../imx-boot-imx8mm-jaguar-sentai
-FB: flash bootloader2 ../u-boot-imx8mm-jaguar-sentai.itb
-FB: flash bootloader_s ../imx-boot-imx8mm-jaguar-sentai
-FB: flash bootloader2_s ../u-boot-imx8mm-jaguar-sentai.itb
-FB: flash sit ../sit-imx8mm-jaguar-sentai.bin
+FB: flash -raw2sparse all ../lmp-factory-image-imx8mm-edge-ai.wic.gz/*
+FB: flash bootloader ../imx-boot-imx8mm-edge-ai
+FB: flash bootloader2 ../u-boot-imx8mm-edge-ai.itb
+FB: flash bootloader_s ../imx-boot-imx8mm-edge-ai
+FB: flash bootloader2_s ../u-boot-imx8mm-edge-ai.itb
+FB: flash sit ../sit-imx8mm-edge-ai.bin
 FB: ucmd if env exists emmc_ack; then ; else setenv emmc_ack 0; fi;
 FB: ucmd mmc partconf ${emmc_dev} ${emmc_ack} 1 0
 FB: done
@@ -51,7 +51,7 @@ As can be seen this requires a set of artifacts which would normally be download
 
 The specific artifacts you need to download are:
 
-- imx-boot-imx8mm-jaguar-XXX
-- u-boot-imx8mm-jaguar-XXX.itb
-- sit-imx8mm-jaguar-XXX.bin
-- lmp-factory-image-imx8mm-jaguar-XXX.wic.gz
+- imx-boot-imx8mm-edge-ai
+- u-boot-imx8mm-edge-ai.itb
+- sit-imx8mm-edge-ai.bin
+- lmp-factory-image-imx8mm-edge-ai.wic.gz

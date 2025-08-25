@@ -17,8 +17,8 @@ fi
 cp /usr/bin/lmp-device-auto-register .
 
 # Change over to prod group
-sed -i 's/sentai-test/-t main-jaguar-sentai-prod/g' lmp-device-auto-register 
-sed -i 's/sentai-dev/sentai-prod/g' lmp-device-auto-register 
+sed -i 's/edge-ai-test/-t main-edge-ai-prod/g' lmp-device-auto-register 
+sed -i 's/edge-ai-dev/edge-ai-prod/g' lmp-device-auto-register 
 # Register in prod mode
 sed -i 's/-g ${GROUP}/-p 1 -g ${GROUP}/g' lmp-device-auto-register 
 
@@ -49,10 +49,10 @@ fi
 cp /usr/bin/lmp-device-auto-register .
 
 # Change over to ext group
-sed -i 's/TAG="sentai-prod"/TAG="-t main-jaguar-sentai-ext"/g' lmp-device-auto-register 
-sed -i 's/TAG="sentai-test"/TAG="-t main-jaguar-sentai-ext"/g' lmp-device-auto-register 
-sed -i 's/GROUP="sentai-test/GROUP="sentai-dev"/g' lmp-device-auto-register 
-sed -i 's/GROUP="sentai-prod/GROUP="sentai-dev"/g' lmp-device-auto-register 
+sed -i 's/TAG="edge-ai-prod"/TAG="-t main-edge-ai-ext"/g' lmp-device-auto-register 
+sed -i 's/TAG="edge-ai-test"/TAG="-t main-edge-ai-ext"/g' lmp-device-auto-register 
+sed -i 's/GROUP="edge-ai-test/GROUP="edge-ai-dev"/g' lmp-device-auto-register 
+sed -i 's/GROUP="edge-ai-prod/GROUP="edge-ai-dev"/g' lmp-device-auto-register 
 # Register in dev mode
 sed -i 's/-p 1/-p 0/g' lmp-device-auto-register 
 

@@ -82,7 +82,7 @@
 | TX Data | MX8MM_IOMUXC_SAI3_TXD_SAI3_TX_DATA0 | - | SAI3_TXD |
 | RX Data | MX8MM_IOMUXC_SAI3_RXD_SAI3_RX_DATA0 | - | SAI3_RXD |
 | Codec Shutdown | MX8MM_IOMUXC_SPDIF_RX_GPIO5_IO4 | GPIO5_IO4 | CODEC_SD# |
-| Codec Interrupt | MX8MM_IOMUXC_SPDIF_EXT_CLK_GPIO5_IO5 | GPIO5_IO5 | CODEC_IRQ# |
+| Codec Interrupt | MX8MM_IOMUXC_SAI1_TXFS_GPIO4_IO10 | GPIO4_IO10 | CODEC_IRQ# |
 | I2C Clock | MX8MM_IOMUXC_I2C2_SCL_I2C2_SCL | - | I2C2_SCL |
 | I2C Data | MX8MM_IOMUXC_I2C2_SDA_I2C2_SDA | - | I2C2_SDA |
 
@@ -106,7 +106,7 @@
 ### LED Driver LP5024 Interface (I2C3)
 | Function | i.MX8MM Pin | GPIO | Signal |
 |----------|-------------|------|--------|
-| LED Enable | MX8MM_IOMUXC_SAI1_RXD7_GPIO4_IO9 | GPIO4_IO9 | SLMB_3 |
+| LED Enable | MX8MM_IOMUXC_SAI1_RXD7_GPIO4_IO9 | GPIO4_IO9 | LED_ENABLE |
 | I2C Clock | MX8MM_IOMUXC_I2C3_SCL_I2C3_SCL | - | I2C3_SCL |
 | I2C Data | MX8MM_IOMUXC_I2C3_SDA_I2C3_SDA | - | I2C3_SDA |
 
@@ -156,7 +156,7 @@ We blacklist automatic loading of audio drivers in `/etc/modprobe.d/blacklist.co
 When loaded `aplay -l` can be executed to show device details
 
 ```
-root@imx8mm-jaguar-sentai-7130a09dab86563:/var/rootdirs/home/fio# aplay -l            
+root@edge-ai-board:/var/rootdirs/home/fio# aplay -l            
 **** List of PLAYBACK Hardware Devices ****
 card 1: tas2563audio [tas2563-audio], device 0: 30030000.sai-tas2563 ASI1 tas2563 ASI1-0 [30030000.sai-tas2563 ASI1 tas2563 ASI1-0]
   Subdevices: 1/1
@@ -374,7 +374,7 @@ NOTE: The RADAR-SDK automatically searches on `/dev/ttyUSB*`, `/dev/ttyAMA*` so 
 This is implemented as an I2C device using the SHT4X IIO driver. The `lm-sensors` framework is installed to the image. To see sensor details use `sensors`.
 
 ```
-root@imx8mm-jaguar-sentai-7130a09dab86563:~# sensors
+root@edge-ai-board:~# sensors
 sht4x-i2c-2-44
 Adapter: 30a40000.i2c
 temp1:        +32.0 C  
@@ -384,12 +384,12 @@ humidity1:     33.0 %RH
 ## LIS2DH12 Accelerometer
 
 ```
-root@imx8mm-jaguar-sentai-7130a09dab86563:~# cat /sys/bus/iio/devices/iio\:device0/name 
+root@edge-ai-board:~# cat /sys/bus/iio/devices/iio\:device0/name 
 lis2dh12_accel
-root@imx8mm-jaguar-sentai-7130a09dab86563:~# echo 400 > /sys/bus/iio/devices/iio\:device0/sampling_frequency
-root@imx8mm-jaguar-sentai-7130a09dab86563:~# cat /sys/bus/iio/devices/iio\:device0/in_accel_x_raw 
+root@edge-ai-board:~# echo 400 > /sys/bus/iio/devices/iio\:device0/sampling_frequency
+root@edge-ai-board:~# cat /sys/bus/iio/devices/iio\:device0/in_accel_x_raw 
 336
-root@imx8mm-jaguar-sentai-7130a09dab86563:~# cat /sys/bus/iio/devices/iio\:device0/in_accel_x_raw 
+root@edge-ai-board:~# cat /sys/bus/iio/devices/iio\:device0/in_accel_x_raw 
 -8
 ```
 
@@ -398,11 +398,11 @@ root@imx8mm-jaguar-sentai-7130a09dab86563:~# cat /sys/bus/iio/devices/iio\:devic
 The STT22H driver is implemented within the IIO subsystem. To check the temperature you can use:
 
 ```
-root@imx8mm-jaguar-sentai-7130a09dab86563:~# cat /sys/bus/iio/devices/iio\:device1/name 
+root@edge-ai-board:~# cat /sys/bus/iio/devices/iio\:device1/name 
 stts22h
-root@imx8mm-jaguar-sentai-7130a09dab86563:~# cat /sys/bus/iio/devices/iio\:device1/in_temp_ambient_raw 
+root@edge-ai-board:~# cat /sys/bus/iio/devices/iio\:device1/in_temp_ambient_raw 
 3073
-root@imx8mm-jaguar-sentai-7130a09dab86563:~# cat /sys/bus/iio/devices/iio\:device1/in_temp_ambient_scale 
+root@edge-ai-board:~# cat /sys/bus/iio/devices/iio\:device1/in_temp_ambient_scale 
 10.000000000
 ```
 # Testing

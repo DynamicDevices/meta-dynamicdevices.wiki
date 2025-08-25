@@ -3,7 +3,7 @@ Boards are configured to automatically register with Foundries.io using their un
 e.g.
 
 ```
-imx8mm-jaguar-foo-27385209dab76c70
+edge-ai-board-27385209dab76c70
 ```
 
 When a board registers all the registration data is contained within `/var/sota`.
