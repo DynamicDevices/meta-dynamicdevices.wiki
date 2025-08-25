@@ -16,15 +16,48 @@ The Edge EInk board is designed for ultra-low power e-ink display applications. 
 - **Hardware security** with built-in cryptographic acceleration
 
 ## Connectivity
-- **WiFi 6 + Bluetooth 5.4 + 802.15.4** via NXP IW612 tri-radio chipset
+- **WiFi 6 + Bluetooth 5.4 + 802.15.4** via ublox MAYA W2 module (NXP IW612 chipset)
 - **Selective wake-on-LAN** with magic packet filtering
 - **Bluetooth Low Energy** for device pairing and control
+- **LTE cellular modem** support via USB interface
 
 ## Power Management
 - **Advanced suspend/resume** with sub-second wake times
 - **Magic packet wake** for remote system management
 - **GPIO-based wake sources** for external triggers
 - **Dynamic power scaling** based on workload
+- **MCXC143VFM power controller** for external radio power management
+
+## Hardware Pin Mapping
+
+### WiFi SDIO Interface (USDHC2)
+| Function | i.MX93 Pin | GPIO | Signal |
+|----------|------------|------|--------|
+| SDIO Clock | MX93_PAD_SD2_CLK | - | SD2_CLK |
+| SDIO Command | MX93_PAD_SD2_CMD | - | SD2_CMD |
+| SDIO Data[0-3] | MX93_PAD_SD2_DATA[0-3] | - | SD2_DATA[0-3] |
+| SDIO Interrupt | MX93_PAD_ENET2_RD1 | GPIO4_IO25 | SD2_INT |
+| WLAN Reset | MX93_PAD_ENET2_RD2 | GPIO4_IO26 | WLAN_RST (Active-Low) |
+
+### Bluetooth UART Interface (LPUART5)
+| Function | i.MX93 Pin | Signal | Notes |
+|----------|------------|--------|-------|
+| BT UART RX | MX93_PAD_DAP_TDO_TRACESWO | LPUART5_TX | Output from i.MX93 |
+| BT UART TX | MX93_PAD_DAP_TDI | LPUART5_RX | Input to i.MX93 |
+| BT UART CTS | MX93_PAD_DAP_TCLK_SWCLK | LPUART5_CTS_B | Output from i.MX93 |
+| BT UART RTS | MX93_PAD_DAP_TMS_SWDIO | LPUART5_RTS_B | Input to i.MX93 |
+| BT Reset | MX93_PAD_ENET2_RD0 | GPIO4_IO24 | BT_RST (Active-Low) |
+
+### 802.15.4 SPI Interface (LPSPI3) - Removed in Production
+| Function | i.MX93 Pin | Signal | Notes |
+|----------|------------|--------|-------|
+| SPI Chip Select | MX93_PAD_GPIO_IO08 | LPSPI3_PCS0 | SPI3_SS0 |
+| SPI Clock | MX93_PAD_GPIO_IO11 | LPSPI3_SCK | SPI3_SCLK |
+| SPI MISO | MX93_PAD_GPIO_IO10 | LPSPI3_SOUT | SPI3_MISO |
+| SPI MOSI | MX93_PAD_GPIO_IO09 | LPSPI3_SIN | SPI3_MOSI |
+| ZigBee Interrupt | MX93_PAD_ENET2_RD3 | GPIO4_IO27 | ZB_INT |
+
+**Note:** ZigBee/802.15.4 functionality has been removed from the production boards to simplify the design and reduce power consumption.
 
 # Power Management
 
