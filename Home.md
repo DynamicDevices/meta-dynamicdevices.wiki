@@ -1,6 +1,8 @@
 # Overview
 
-This wiki provides details on Active Edge Solutions Ltd embedded linux support for our "Edge" range of boards
+This wiki provides details on Dynamic Devices Ltd embedded Linux support for our "Edge" range of boards.
+
+**meta-dynamicdevices** is a professional Yocto BSP layer officially registered in the [OpenEmbedded Layer Index](https://layers.openembedded.org/layerindex/branch/master/layer/meta-dynamicdevices/), providing comprehensive board support for Dynamic Devices Edge Computing platforms.
  
 ## Board Details
 
