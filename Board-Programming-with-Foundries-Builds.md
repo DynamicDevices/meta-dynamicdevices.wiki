@@ -7,9 +7,10 @@ This guide shows how to program Dynamic Devices boards using builds downloaded d
 The `fio-program-board.sh` script provides a comprehensive solution for:
 - **🎯 Auto-Latest Target Selection** - Automatically finds and uses the latest successful build
 - **🏭 Default Factory Support** - Uses fioctl's default factory configuration  
-- **⚡ One-Command Programming** - Download and program with `--program` flag
+- **⚡ One-Command Programming** - Download and program with `--program` flag (no interactive wait)
+- **🔄 Continuous Programming** - Program multiple boards in sequence with `--continuous` flag
 - **💾 Intelligent Caching** - Skips re-downloading existing files for instant re-runs
-- **⏱️ Performance Timing** - Real-time download and programming time tracking
+- **⏱️ Performance Timing** - Real-time download and programming time tracking per board
 - **🔧 i.MX93 Optimization** - Uses correct bootloader to prevent "image too large" errors
 - **📁 Auto-Organization** - Creates clean `downloads/target-X-machine/` structure
 - **🔒 Authentication Management** - Comprehensive fioctl authentication checking
@@ -49,6 +50,28 @@ cd downloads/target-1975-imx93-jaguar-eink/
 # Put board in download mode, connect USB, then program
 sudo ./program-imx93-jaguar-eink.sh --flash
 ```
+
+### 4. Continuous Programming Mode (Multiple Boards)
+
+For production scenarios where you need to program multiple boards:
+
+```bash
+# Start continuous programming mode
+./scripts/fio-program-board.sh --machine imx93-jaguar-eink --continuous
+
+# The script will:
+# 1. Download the build once (cached for subsequent boards)
+# 2. Program boards in sequence: Board #1, #2, #3...
+# 3. Show individual timing for each board
+# 4. Prompt between boards: "Program another board? (y/N)"
+# 5. Track total boards programmed
+```
+
+**Continuous Mode Benefits:**
+- **🔄 Batch Processing**: Program multiple boards without re-downloading
+- **📊 Individual Tracking**: Shows timing and status for each board
+- **🛡️ Error Recovery**: Continue with next board if one fails
+- **📈 Production Ready**: Ideal for manufacturing and testing workflows
 
 ## Supported Boards
 
