@@ -134,13 +134,30 @@ The display interface uses level shifters to convert between 1.8V (i.MX93) and 3
 - **QSPI Autosensing (Preferred)**: Best performance with register read capability
 - **QSPI Fixed Direction**: Reliable fallback if autosensing issues occur
 
-#### Software Configuration
+#### Software Configuration ✅ FIXED
 
-Both interfaces are enabled by default in the device tree:
-- **QSPI**: `/dev/spidev0.0` - 80 MHz, quad mode
-- **SPI**: `/dev/spidev1.0` - 10 MHz, standard mode
+**Current Configuration (LPSPI1 Active)**:
+- **LPSPI1**: `/dev/spidev0.0` - 10 MHz, standard SPI mode ✅ WORKING
+- **FlexSPI1**: DISABLED - FlexSPI uses MTD subsystem, not spidev
 
-Applications can choose the appropriate interface based on requirements.
+**Recent Fixes Applied**:
+1. **Machine Configuration**: Added `KERNEL_MODULE_AUTOLOAD:imx93-jaguar-eink = " spidev"`
+2. **Device Tree**: Changed compatible from `"spidev"` to `"rohm,dh2228fv"` for proper driver binding
+3. **Interface Selection**: Using LPSPI1 for userspace SPI access via spidev
+
+**Testing Commands**:
+```bash
+# Verify SPI device exists
+ls -la /dev/spidev0.0
+
+# Test SPI communication
+echo -n -e '\x55' | spi-pipe -d /dev/spidev0.0 -s 1000000 -b 8
+
+# Check SPI driver binding
+ls -la /sys/bus/spi/devices/spi0.0/driver
+```
+
+**Note**: FlexSPI cannot be used with spidev as it's a memory-mapped interface designed for flash devices, not standard SPI transfers.
 
 ### Cortex-M33 Co-Processor Support
 
