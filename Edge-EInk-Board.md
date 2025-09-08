@@ -119,6 +119,51 @@ Both interfaces are enabled by default in the device tree:
 
 Applications can choose the appropriate interface based on requirements.
 
+### Cortex-M33 Co-Processor Support
+
+The i.MX93 includes a Cortex-M33 co-processor that can be used for real-time tasks, power management, or dedicated peripheral control.
+
+#### Memory Configuration
+| Region | Address | Size | Purpose |
+|--------|---------|------|---------|
+| TCM | 0x201E0000 | 128KB | Fast execution memory |
+| Resource Table | 0x1FFF8000 | 4KB | Remoteproc metadata |
+| VRing Buffers | 0xAFF00000+ | 32KB | RPMSG communication |
+| Shared Buffer | 0xA8400000 | 1MB | Data exchange |
+| M33 Reserved | 0xA8600000 | 16MB | Non-cacheable section |
+
+#### U-Boot Firmware Loading
+```bash
+# Load CM33 firmware from SD card
+=> fatload mmc 1:1 ${loadaddr} cm33_firmware.bin
+=> cp.b ${loadaddr} 0x201e0000 ${filesize}
+=> bootaux 0x201e0000 0
+```
+
+#### Linux Runtime Control
+```bash
+# Load and start CM33 firmware
+echo "cm33_firmware.elf" > /sys/class/remoteproc/remoteproc0/firmware
+echo "start" > /sys/class/remoteproc/remoteproc0/state
+
+# Check status
+cat /sys/class/remoteproc/remoteproc0/state
+```
+
+#### Inter-Processor Communication
+- **RPMSG Channels**: `/dev/rpmsg0` for data exchange
+- **TTY Console**: `/dev/ttyRPMSG0` for CM33 console access
+- **Mailbox**: Hardware-accelerated message passing
+- **Shared Memory**: Direct memory access between cores
+
+#### Use Cases
+- **Real-Time Processing**: Time-critical sensor data processing
+- **Power Management**: Low-power monitoring while A55 cores sleep
+- **Peripheral Control**: Dedicated control of specific hardware
+- **Security Functions**: Isolated security processing
+
+For detailed CM33 development information, see `docs/CM33_FIRMWARE_GUIDE.md`.
+
 # Power Management
 
 ## Suspend/Resume Functionality
