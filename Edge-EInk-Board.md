@@ -101,6 +101,34 @@ The board provides two SPI interface options for the E-Ink display - QSPI (prefe
 | Busy Status | MX93_PAD_GPIO_IO17 | GPIO2_IO17 | BUSY_DIS# | LO=Busy (Input) |
 | Power Enable | MX93_PAD_GPIO_IO11 | GPIO2_IO11 | POWER_EN | Display power control |
 
+#### Chip Select Routing Architecture ✅
+
+The EL133UF1 E-Ink display uses a unique chip select routing system:
+
+**Hardware Design:**
+- **Dual Controllers**: Display has left controller (`CS_M`) and right controller (`CS_S`)
+- **Single CS Line**: Only one chip select from i.MX93 SPI controller is connected
+- **L/R Routing**: `L#R_SEL_DIS` signal (GPIO2_IO16) routes the CS to the correct controller:
+  - `L#R_SEL_DIS` **LOW** → CS routes to **left controller** (CS_M)
+  - `L#R_SEL_DIS` **HIGH** → CS routes to **right controller** (CS_S)
+
+**Software Implementation:**
+- **Sequential Access**: Controllers accessed one at a time (not simultaneously)
+- **Routing Control**: L/R select GPIO set first, then CS activated
+- **GPIO Numbers**: CS=559 (GPIO2_IO15), L/R=560 (GPIO2_IO16)
+
+**Usage Example:**
+```bash
+# Test left controller (CS0)
+sudo el133uf1_test -d /dev/spidev0.0 -r 558 -b 561 -0 559 -1 560 --test-spi
+
+# The driver automatically:
+# 1. Sets GPIO2_IO16 LOW (route to left controller)
+# 2. Activates GPIO2_IO15 LOW (chip select active)
+# 3. Performs SPI transaction
+# 4. Deactivates GPIO2_IO15 HIGH (chip select inactive)
+```
+
 #### Hardware Configuration Switches ✅
 
 The board provides hardware switches to configure the SPI interface and level shifter buffer modes:
