@@ -59,16 +59,37 @@ The Edge EInk board is designed for ultra-low power e-ink display applications. 
 - Hardware RTS/CTS pinout issue resolved in hardware revision
 - Device tree pinout verified 100% correct against hardware specification
 
-### 802.15.4 SPI Interface (LPSPI3) - Removed in Production
+### 802.15.4 SPI Interface (LPSPI3) ✅
 | Function | i.MX93 Pin | Signal | Notes |
 |----------|------------|--------|-------|
-| SPI Chip Select | MX93_PAD_GPIO_IO08 | LPSPI3_PCS0 | SPI3_SS0 |
-| SPI Clock | MX93_PAD_GPIO_IO11 | LPSPI3_SCK | SPI3_SCLK |
-| SPI MISO | MX93_PAD_GPIO_IO10 | LPSPI3_SOUT | SPI3_MISO |
-| SPI MOSI | MX93_PAD_GPIO_IO09 | LPSPI3_SIN | SPI3_MOSI |
-| ZigBee Interrupt | MX93_PAD_ENET2_RD3 | GPIO4_IO27 | ZB_INT |
+| SPI Chip Select | MX93_PAD_GPIO_IO08__LPSPI3_PCS0 | SPI3_SS0 | 802.15.4 SPI CS |
+| SPI Clock | MX93_PAD_GPIO_IO11__LPSPI3_SCK | SPI3_SCLK | 802.15.4 SPI Clock |
+| SPI MISO | MX93_PAD_GPIO_IO10__LPSPI3_SOUT | SPI3_MISO | Master-In Slave-Out |
+| SPI MOSI | MX93_PAD_GPIO_IO09__LPSPI3_SIN | SPI3_MOSI | Master-Out Slave-In |
+| ZigBee Interrupt | MX93_PAD_ENET2_RD3__GPIO4_IO27 | ZB_INT | 802.15.4 SPI Interrupt |
 
-**Note:** ZigBee/802.15.4 functionality has been removed from the production boards to simplify the design and reduce power consumption.
+**Hardware Configuration:**
+- **SPI Device**: `/dev/spidev2.0` (LPSPI3)
+- **Max Speed**: 12 MHz
+- **Reset**: Shared with Bluetooth (GPIO4_IO24, controlled by MCXC143VFM)
+- **Interrupt**: GPIO4_IO27 (active-low)
+
+**Software Support:**
+- **IW612 Chipset**: ublox MAYA W2 module provides 802.15.4 functionality
+- **Device Tree**: LPSPI3 configured and enabled
+- **Kernel Support**: 802.15.4 subsystem enabled in kernel configuration
+
+**Testing Commands:**
+```bash
+# Verify SPI device exists
+ls -la /dev/spidev2.0
+
+# Test SPI communication
+echo -n -e '\x55' | spi-pipe -d /dev/spidev2.0 -s 1000000 -b 8
+
+# Check 802.15.4 interface (if driver loaded)
+iwpan dev
+```
 
 ### E-Ink Display Interface
 
