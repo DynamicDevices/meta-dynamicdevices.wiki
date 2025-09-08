@@ -59,6 +59,66 @@ The Edge EInk board is designed for ultra-low power e-ink display applications. 
 
 **Note:** ZigBee/802.15.4 functionality has been removed from the production boards to simplify the design and reduce power consumption.
 
+### E-Ink Display Interface
+
+The board provides two SPI interface options for the E-Ink display - QSPI (preferred) and standard SPI (backup). Both interfaces use level shifters to convert 1.8V i.MX93 signals to 3.3V for the display.
+
+#### QSPI Interface (FlexSPI1) - Preferred Option
+| Function | i.MX93 Pin | Signal | Notes |
+|----------|------------|--------|-------|
+| QSPI Clock | MX93_PAD_SD3_CLK__FLEXSPI1_A_SCLK | QSPI_CLK | Up to 80 MHz |
+| QSPI Chip Select | MX93_PAD_SD3_CMD__FLEXSPI1_A_SS0_B | QSPI_CS | Active-Low |
+| QSPI Data 0 | MX93_PAD_SD3_DATA0__FLEXSPI1_A_DATA00 | QSPI_D0 | Quad mode |
+| QSPI Data 1 | MX93_PAD_SD3_DATA1__FLEXSPI1_A_DATA01 | QSPI_D1 | Quad mode |
+| QSPI Data 2 | MX93_PAD_SD3_DATA2__FLEXSPI1_A_DATA02 | QSPI_D2 | Quad mode |
+| QSPI Data 3 | MX93_PAD_SD3_DATA3__FLEXSPI1_A_DATA03 | QSPI_D3 | Quad mode |
+
+#### Standard SPI Interface (LPSPI1) - Backup Option
+| Function | i.MX93 Pin | Signal | Notes |
+|----------|------------|--------|-------|
+| SPI Clock | MX93_PAD_SAI1_TXD0__LPSPI1_SCK | SPI1_CLK | Up to 10 MHz |
+| SPI Chip Select | MX93_PAD_SAI1_TXFS__LPSPI1_PCS0 | SPI1_CS | Active-Low |
+| SPI MOSI | MX93_PAD_SAI1_RXD0__LPSPI1_SOUT | SPI1_MOSI | Master Out |
+| SPI MISO | MX93_PAD_SAI1_TXC__LPSPI1_SIN | SPI1_MISO | Master In |
+
+#### Display Control GPIOs
+| Function | i.MX93 Pin | GPIO | Signal | Notes |
+|----------|------------|------|--------|-------|
+| Reset | MX93_PAD_GPIO_IO08 | GPIO2_IO08 | RES_DIS# | Active-Low |
+| Busy Status | MX93_PAD_GPIO_IO09 | GPIO2_IO09 | BUSY | Active-High |
+| Data/Command | MX93_PAD_GPIO_IO10 | GPIO2_IO10 | DC | High=Data, Low=Command |
+| Power Enable | MX93_PAD_GPIO_IO11 | GPIO2_IO11 | POWER_EN | Active-High |
+
+#### Hardware Configuration Switches
+
+The board provides hardware switches to select the SPI interface and buffer direction:
+
+**Board SPI Mode Switches:**
+- **QSPI Mode**: Switch 4=X, 3=ON, 2=ON, 1=OFF
+- **SPI Mode**: Switch 4=X, 3=OFF, 2=ON, 1=ON
+
+**Display Mode Switches (BS1/BS0):**
+- **QSPI - Autosensing Direction (Preferred)**: BS1=OFF, BS0=OFF
+- **QSPI - Fixed Direction**: BS1=OFF, BS0=OFF  
+- **SPI**: BS1=OFF, BS0=ON
+
+#### Level Shifters
+
+The display interface uses level shifters to convert between 1.8V (i.MX93) and 3.3V (display):
+
+- **Autosensing Direction Buffers**: Required for reading display registers, can be temperamental
+- **Fixed Direction Buffers**: More reliable but write-only operation
+- **QSPI Autosensing (Preferred)**: Best performance with register read capability
+- **QSPI Fixed Direction**: Reliable fallback if autosensing issues occur
+
+#### Software Configuration
+
+Both interfaces are enabled by default in the device tree:
+- **QSPI**: `/dev/spidev0.0` - 80 MHz, quad mode
+- **SPI**: `/dev/spidev1.0` - 10 MHz, standard mode
+
+Applications can choose the appropriate interface based on requirements.
+
 # Power Management
 
 ## Suspend/Resume Functionality
