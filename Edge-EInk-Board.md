@@ -39,14 +39,25 @@ The Edge EInk board is designed for ultra-low power e-ink display applications. 
 | SDIO Interrupt | MX93_PAD_ENET2_RD1 | GPIO4_IO25 | SD2_INT |
 | WLAN Reset | MX93_PAD_ENET2_RD2 | GPIO4_IO26 | WLAN_RST (Active-Low) |
 
-### Bluetooth UART Interface (LPUART5)
-| Function | i.MX93 Pin | Signal | Notes |
-|----------|------------|--------|-------|
-| BT UART RX | MX93_PAD_DAP_TDO_TRACESWO | LPUART5_TX | Output from i.MX93 |
-| BT UART TX | MX93_PAD_DAP_TDI | LPUART5_RX | Input to i.MX93 |
-| BT UART CTS | MX93_PAD_DAP_TCLK_SWCLK | LPUART5_CTS_B | Output from i.MX93 |
-| BT UART RTS | MX93_PAD_DAP_TMS_SWDIO | LPUART5_RTS_B | Input to i.MX93 |
-| BT Reset | MX93_PAD_ENET2_RD0 | GPIO4_IO24 | BT_RST (Active-Low) |
+### Bluetooth UART Interface (LPUART5) ✅
+| Function | i.MX93 Pin | Maya W2 Function | Signal | Notes |
+|----------|------------|------------------|--------|-------|
+| BT UART RX | MX93_PAD_DAP_TDO_TRACESWO | Bluetooth UART Rx | LPUART5_TX | Output from i.MX93 |
+| BT UART TX | MX93_PAD_DAP_TDI | Bluetooth UART Tx | LPUART5_RX | Input to i.MX93 |
+| BT UART CTS | MX93_PAD_DAP_TCLK_SWCLK | Bluetooth UART CTS | LPUART5_CTS_B | Output from i.MX93 |
+| BT UART RTS | MX93_PAD_DAP_TMS_SWDIO | Bluetooth UART RTS | LPUART5_RTS_B | Input to i.MX93 |
+| BT Reset | MX93_PAD_ENET2_RD0 | Software Reset | GPIO4_IO24 | BT_RST (Active-Low, MCXC143VFM) |
+
+**Configuration Notes:**
+- **Hardware Flow Control**: RTS/CTS enabled (`fsl,uart-has-rtscts`)
+- **Baud Rate**: 3MHz initialization (`fw-init-baudrate = <3000000>`)
+- **Power Management**: Reset controlled by MCXC143VFM power controller
+- **Wake Pins**: BT_WAKE_HOST not connected, BT_WAKE_DEV not assigned
+
+**Recent Fixes:**
+- Fixed incorrect `&lpuart4` → `&lpuart5` UART assignment (commit fdbb5b2)
+- Hardware RTS/CTS pinout issue resolved in hardware revision
+- Device tree pinout verified 100% correct against hardware specification
 
 ### 802.15.4 SPI Interface (LPSPI3) - Removed in Production
 | Function | i.MX93 Pin | Signal | Notes |
@@ -81,17 +92,29 @@ The board provides two SPI interface options for the E-Ink display - QSPI (prefe
 | SPI MOSI | MX93_PAD_SAI1_RXD0__LPSPI1_SOUT | SPI1_MOSI | Master Out |
 | SPI MISO | MX93_PAD_SAI1_TXC__LPSPI1_SIN | SPI1_MISO | Master In |
 
-#### Display Control GPIOs
+#### Display Control GPIOs ✅
 | Function | i.MX93 Pin | GPIO | Signal | Notes |
 |----------|------------|------|--------|-------|
-| Reset | MX93_PAD_GPIO_IO08 | GPIO2_IO08 | RES_DIS# | Active-Low |
-| Busy Status | MX93_PAD_GPIO_IO09 | GPIO2_IO09 | BUSY | Active-High |
-| Data/Command | MX93_PAD_GPIO_IO10 | GPIO2_IO10 | DC | High=Data, Low=Command |
-| Power Enable | MX93_PAD_GPIO_IO11 | GPIO2_IO11 | POWER_EN | Active-High |
+| Reset | MX93_PAD_GPIO_IO14 | GPIO2_IO14 | RES_DIS# | Active-Low reset |
+| Data/Command | MX93_PAD_GPIO_IO15 | GPIO2_IO15 | D/C#_DIS | LO=Command, HI=Data |
+| Left/Right Select | MX93_PAD_GPIO_IO16 | GPIO2_IO16 | L#R_SEL_DIS | LO=Left, HI=Right |
+| Busy Status | MX93_PAD_GPIO_IO17 | GPIO2_IO17 | BUSY_DIS# | LO=Busy (Input) |
+| Power Enable | MX93_PAD_GPIO_IO11 | GPIO2_IO11 | POWER_EN | Display power control |
 
-#### Hardware Configuration Switches
+#### Hardware Configuration Switches ✅
 
-The board provides hardware switches to select the SPI interface and buffer direction:
+The board provides hardware switches to configure the SPI interface and level shifter buffer modes:
+
+| Mode | Switch 4 | Switch 3 | Switch 2 | Switch 1 | BS1 | BS0 | Notes |
+|------|----------|----------|----------|----------|-----|-----|-------|
+| **QSPI - Autosensing** | X | ON | ON | OFF | OFF | OFF | **Preferred** - allows register reads |
+| **QSPI - Fixed Direction** | X | ON | OFF | ON | OFF | OFF | Simpler, no register reads |
+| **SPI - Standard** | X | OFF | ON | ON | OFF | ON | Backup option |
+
+**Level Shifter Notes:**
+- **1.8V → 3.3V**: All i.MX93 signals are level-shifted for display compatibility
+- **Autosensing Buffers**: Can be temperamental, affected by attached devices
+- **Fixed Direction**: More reliable but prevents display register reading
 
 **Board SPI Mode Switches:**
 - **QSPI Mode**: Switch 4=X, 3=ON, 2=ON, 1=OFF
