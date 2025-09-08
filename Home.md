@@ -20,6 +20,12 @@ Raspberry Pi 4 - We support development on the Pi 4 using meta-dynamicdevices an
 
 [Securing Edge Boards](https://github.com/DynamicDevices/meta-dynamicdevices/wiki/Securing-Edge-Boards)
 
+## Development & Building
+
+[Building with Private Repositories](https://github.com/DynamicDevices/meta-dynamicdevices/wiki/Building-with-Private-Repositories) - Complete guide for SSH key setup and private repository access
+
+[Board Programming with Foundries.io Builds](https://github.com/DynamicDevices/meta-dynamicdevices/wiki/Board-Programming-with-Foundries-Builds) - Programming boards using CI builds
+
 ## Support
 
 [Yocto SDK installation](https://github.com/DynamicDevices/meta-dynamicdevices/wiki/Yocto-SDK-Installation)
