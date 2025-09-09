@@ -29,9 +29,10 @@ The Edge EInk board is designed for ultra-low power e-ink display applications. 
 - **MCXC143VFM power controller** for external radio power management
 
 ## Boot Performance ⚡
-- **Current Boot Time**: 22.7s (baseline measurement)
-- **Target Boot Time**: < 1.5s for optimal user experience
-- **Boot Optimization**: Systematic optimization in progress
+- **Current Boot Time**: ~23s (minimal improvement from optimizations)
+- **Target Boot Time**: < 1.5s for optimal user experience  
+- **Recent Result**: Only 0.33s improvement (1.4%) after U-Boot optimizations
+- **Issue**: U-Boot changes had minimal impact, need different approach
 - **Serial Boot Logging**: Available for pre-network timing analysis
 
 ## Hardware Pin Mapping
@@ -438,9 +439,10 @@ sudo tail -f /var/log/setup-wowlan.log
 
 ### Current Performance (Baseline)
 - **Total Boot Time**: 22.7s ❌ (Target: < 1.5s)
-- **U-Boot Phase**: 4.7s (includes 3s autoboot delay)
-- **Kernel Phase**: 3.4s (Linux initialization)
-- **Systemd Phase**: 0.1s (service startup)
+- **Recent Test**: 22.936s (only 0.33s improvement)
+- **U-Boot Phase**: ~2.9s (optimizations had minimal effect)
+- **Kernel+Systemd**: ~15s (major bottleneck identified)
+- **Issue**: U-Boot optimizations not showing expected results
 
 ### Serial Boot Logging Tools ✅
 
