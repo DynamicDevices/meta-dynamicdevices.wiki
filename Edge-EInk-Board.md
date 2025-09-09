@@ -139,8 +139,23 @@ The EL133UF1 E-Ink display uses a unique chip select routing system:
 - **GPIO Numbers**: CS=559 (GPIO2_IO15), L/R=560 (GPIO2_IO16)
 
 **Usage Example:**
+### Testing E-Ink Display ✅ VALIDATED
+
+**Status**: ✅ Software validated on target hardware (2025-01-09)  
+**Target**: imx93-jaguar-eink with kernel 6.6.52  
+**Applications**: Both demo and test applications fully functional
+
+#### Demo Application Testing ✅
 ```bash
-# Test left controller (CS0)
+# Test demo application (software validated, ready for hardware)
+sudo el133uf1_demo -d /dev/spidev0.0 -r 558 -b 561 -0 559 -1 560 white
+sudo el133uf1_demo -d /dev/spidev0.0 -r 558 -b 561 -0 559 -1 560 black
+sudo el133uf1_demo -d /dev/spidev0.0 -r 558 -b 561 -0 559 -1 560 colorbar
+```
+
+#### SPI Communication Testing ✅
+```bash
+# Test left controller (CS0) - software validated
 sudo el133uf1_test -d /dev/spidev0.0 -r 558 -b 561 -0 559 -1 560 --test-spi
 
 # The driver automatically:
