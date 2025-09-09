@@ -28,6 +28,12 @@ The Edge EInk board is designed for ultra-low power e-ink display applications. 
 - **Dynamic power scaling** based on workload
 - **MCXC143VFM power controller** for external radio power management
 
+## Boot Performance ⚡
+- **Current Boot Time**: 22.7s (baseline measurement)
+- **Target Boot Time**: < 1.5s for optimal user experience
+- **Boot Optimization**: Systematic optimization in progress
+- **Serial Boot Logging**: Available for pre-network timing analysis
+
 ## Hardware Pin Mapping
 
 ### WiFi SDIO Interface (USDHC2)
@@ -425,6 +431,65 @@ sudo journalctl -u eink-suspend.service -f
 # Check WoWLAN setup logs
 sudo tail -f /var/log/setup-wowlan.log
 ```
+
+# Boot Performance Optimization ⚡
+
+## Boot Time Analysis
+
+### Current Performance (Baseline)
+- **Total Boot Time**: 22.7s ❌ (Target: < 1.5s)
+- **U-Boot Phase**: 4.7s (includes 3s autoboot delay)
+- **Kernel Phase**: 3.4s (Linux initialization)
+- **Systemd Phase**: 0.1s (service startup)
+
+### Serial Boot Logging Tools ✅
+
+#### Capture Boot Timing
+```bash
+# Complete workflow - capture and analyze
+./scripts/boot-timing-suite.sh capture --name eink-test
+# Power cycle board, wait for boot completion
+./scripts/boot-timing-suite.sh latest
+
+# Continuous monitoring for consistency testing
+./scripts/boot-timing-suite.sh monitor --name consistency-test
+
+# Compare multiple boot logs
+./scripts/boot-timing-suite.sh compare
+```
+
+#### Analysis Output
+```bash
+# View detailed timing breakdown
+./scripts/boot-timing-suite.sh latest
+
+# Example output:
+# Boot Time Summary: 22.753s
+# U-Boot phase: 4.7s (14.4s → 19.1s)
+# Kernel phase: 3.4s (19.4s → 22.8s)
+# Status: ❌ SLOW - Over 5.0s, needs optimization
+```
+
+### Optimization Priority
+1. **U-Boot bootdelay=0** (3s savings, low risk) ← **Next target**
+2. **U-Boot config optimization** (1-2s savings, medium risk)
+3. **Kernel quiet boot** (0.5s savings, low risk)
+4. **Kernel built-in drivers** (1s savings, medium risk)
+5. **Systemd service reduction** (0.5s savings, high risk)
+
+### Validation Requirements
+**⚠️ CRITICAL**: Test ALL functionality after each optimization:
+- [ ] WiFi connectivity and power management
+- [ ] Bluetooth pairing and communication
+- [ ] 802.15.4 functionality
+- [ ] E-Ink display operation
+- [ ] Power management and suspend/resume
+- [ ] EdgeLock Enclave (ELE) security features
+
+### Tools and Documentation
+- **Serial Logging**: `scripts/boot-timing-suite.sh` - Complete workflow
+- **Documentation**: `scripts/BOOT_TIMING_README.md` - Detailed usage guide
+- **Context**: `docs/projects/boot-optimization-context.md` - Systematic approach
 
 # Troubleshooting
 
