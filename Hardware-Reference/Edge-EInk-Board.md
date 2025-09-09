@@ -273,7 +273,7 @@ cat /sys/class/remoteproc/remoteproc0/state
 - **Peripheral Control**: Dedicated control of specific hardware
 - **Security Functions**: Isolated security processing
 
-For detailed CM33 development information, see [CM33 Firmware Guide](../Advanced-Topics/CM33-Firmware-Guide).
+For detailed CM33 development information, see [CM33 Firmware Guide](CM33-Firmware-Guide).
 
 # Power Management
 

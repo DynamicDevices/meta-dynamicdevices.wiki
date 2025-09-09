@@ -17,7 +17,7 @@
 - **Kernel**: `linux-lmp-fslc-imx/imx93-jaguar-eink/*.cfg` - WiFi/BT/802.15.4/LTE configs
 - **Critical**: `fix_soc_imx9.cfg` - Configures ELE for proper operation
 - **Optimized**: Minimal USB/display drivers for fast boot
-- **Testing**: [Testing and Validation Guide](Development-Workflows/Testing-and-Validation) - Hardware validation procedures for E-Ink display interfaces
+- **Testing**: [Testing and Validation Guide](Testing-and-Validation) - Hardware validation procedures for E-Ink display interfaces
 - **E-Ink Driver**: `eink-spectra6` recipe with corrected chip select routing implementation
 
 ## WiFi Firmware Config ✅
