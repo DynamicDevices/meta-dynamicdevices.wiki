@@ -1,37 +1,155 @@
-# Overview
+# Dynamic Devices Edge Computing - Engineer's Guide
 
-This wiki provides details on Dynamic Devices Ltd embedded Linux support for our "Edge" range of boards.
+**🎯 Get productive in 30 minutes** | **🔧 Task-focused workflows** | **📋 Concise technical references**
 
-**meta-dynamicdevices** is a professional Yocto BSP layer officially registered in the [OpenEmbedded Layer Index](https://layers.openembedded.org/layerindex/branch/master/layer/meta-dynamicdevices/), providing comprehensive board support for Dynamic Devices Edge Computing platforms.
- 
-## Board Details
+This wiki provides **engineer-focused documentation** for Dynamic Devices Edge Computing platforms. Content is organized by **what you need to accomplish**, not by board type.
 
-[Edge AI](https://github.com/DynamicDevices/meta-dynamicdevices/wiki/Edge-AI-Board) - Smart AI backed audio processing at the Edge
+---
 
-[Edge EInk](https://github.com/DynamicDevices/meta-dynamicdevices/wiki/Edge-EInk-Board) - Low-power e-ink display controller with advanced power management
+## 🚀 **Quick Start** *(New engineers start here)*
 
-[Edge EV](https://github.com/DynamicDevices/meta-dynamicdevices/wiki/Edge-EV-Board) - Clean energy management at the Edge
+**⏱️ 30 minutes to working system**
 
-[Edge GW](https://github.com/DynamicDevices/meta-dynamicdevices/wiki/Edge-GW-Board) - A flexible communications gateway for the Edge
+| Guide | Time | Purpose |
+|-------|------|---------|
+| [01-Board-Setup-Checklist](Quick-Start/01-Board-Setup-Checklist.md) | 5 min | Power on, validate hardware |
+| [02-First-Boot-Validation](Quick-Start/02-First-Boot-Validation.md) | 10 min | Login, test basic functionality |
+| [03-Development-Environment-Setup](Quick-Start/03-Development-Environment-Setup.md) | 15 min | Tools, SSH, build environment |
 
-Raspberry Pi 4 - We support development on the Pi 4 using meta-dynamicdevices and the Foundries.io stack to get you going
- 
-## Security
+**✅ Success criteria:** SSH access, network connectivity, build environment ready
 
-[Securing Edge Boards](https://github.com/DynamicDevices/meta-dynamicdevices/wiki/Securing-Edge-Boards)
+---
 
-## Development & Building
+## 💻 **Development Workflows** *(Daily engineering tasks)*
 
-[Building with Private Repositories](https://github.com/DynamicDevices/meta-dynamicdevices/wiki/Building-with-Private-Repositories) - Complete guide for SSH key setup and private repository access
+**⏱️ 5-30 minutes per task**
 
-[Board Programming with Foundries.io Builds](https://github.com/DynamicDevices/meta-dynamicdevices/wiki/Board-Programming-with-Foundries-Builds) - Programming boards using CI builds
+| Workflow | Frequency | Purpose |
+|----------|-----------|---------|
+| [Building-and-Flashing](Development-Workflows/Building-and-Flashing.md) | Daily | Core development cycle |
+| [Board-Programming-with-Foundries-Builds](Development-Workflows/Board-Programming-with-Foundries-Builds.md) | Daily | Use pre-built images |
+| [Testing-and-Validation](Development-Workflows/Testing-and-Validation.md) | Per feature | Validate functionality |
+| [Debugging-and-Troubleshooting](Development-Workflows/Debugging-and-Troubleshooting.md) | As needed | Fix problems fast |
+| [Boot-Profiling-Guide](Development-Workflows/Boot-Profiling-Guide.md) | Optimization | Performance tuning |
 
-## Support
+**🎯 Focus:** Get things done efficiently with minimal friction
 
-[Yocto SDK installation](https://github.com/DynamicDevices/meta-dynamicdevices/wiki/Yocto-SDK-Installation)
+---
 
-[Flashing an Edge board with a Yocto Embedded Linux Image](https://github.com/DynamicDevices/meta-dynamicdevices/wiki/Flashing-an-Edge-board-with-a-Yocto-Embedded-Linux-image)
+## 🔧 **Hardware Reference** *(Technical specifications)*
 
-[Onboarding to WiFi with BLE Serial using Improv](https://github.com/DynamicDevices/meta-dynamicdevices/wiki/Onboarding-to-WiFi-with-BLE-Serial-using-Improv)
+**⏱️ 2-5 minutes lookup time**
 
-[Troubleshooting Registration and Re-registration with Foundries.io](https://github.com/DynamicDevices/meta-dynamicdevices/wiki/Troubleshooting:-(Re%E2%80%90)registering-with-Foundries.io)
+### Board-Specific Quick References
+| Board | SoC | Key Features | Pinout Guide |
+|-------|-----|--------------|--------------|
+| **Edge AI** | i.MX8MM | Audio, Sensors, Radar | [Edge-AI-Pinout-and-Interfaces](Hardware-Reference/Edge-AI-Pinout-and-Interfaces.md) |
+| **Edge EInk** | i.MX93 | E-Ink, Low Power, Security | [Edge-EInk-Pinout-and-Interfaces](Hardware-Reference/Edge-EInk-Pinout-and-Interfaces.md) |
+
+### Detailed Hardware Specs
+- [Edge-AI-Board](Hardware-Reference/Edge-AI-Board.md) - Complete hardware documentation
+- [Edge-EInk-Board](Hardware-Reference/Edge-EInk-Board.md) - Complete hardware documentation  
+- [Edge-EV-Board](Edge-EV-Board.md) - Clean energy management
+- [Edge-GW-Board](Edge-GW-Board.md) - Communications gateway
+
+**🎯 Focus:** Find the pin, spec, or interface you need immediately
+
+---
+
+## 🔌 **Feature Guides** *(Functionality deep-dives)*
+
+**⏱️ 15-60 minutes per feature**
+
+| Feature | Boards | Guide |
+|---------|--------|-------|
+| **Audio System** | Edge AI | [Audio-Development](Feature-Guides/Audio-Development.md) |
+| **Wireless** | All | [Wireless-Configuration](Feature-Guides/Wireless-Configuration.md) |
+| **Security** | Edge EInk | [Security-and-Encryption](Feature-Guides/Security-and-Encryption.md) |
+| **Power Management** | Edge EInk | [Edge-EInk-Power-Management](Edge-EInk-Power-Management.md) |
+
+### Integration Guides
+- [Onboarding-to-WiFi-with-BLE-Serial-using-Improv](Onboarding-to-WiFi-with-BLE-Serial-using-Improv.md) - WiFi setup via Bluetooth
+- [Securing-Edge-Boards](Securing-Edge-Boards.md) - Security implementation
+
+**🎯 Focus:** Complete implementation guides for specific functionality
+
+---
+
+## 📚 **Advanced Topics** *(Complex customization)*
+
+**⏱️ 1-4 hours per topic**
+
+| Topic | Purpose | Guide |
+|-------|---------|-------|
+| **CI/CD Setup** | Automated builds | [CI-CD-Setup-Guide](Advanced-Topics/CI-CD-Setup-Guide.md) |
+| **CM33 Firmware** | Cortex-M33 development | [CM33-Firmware-Guide](Advanced-Topics/CM33-Firmware-Guide.md) |
+| **Private Builds** | Custom repositories | [Building-with-Private-Repositories](Building-with-Private-Repositories.md) |
+
+**🎯 Focus:** Advanced customization and production deployment
+
+---
+
+## 🛠️ **Development Tools & Setup**
+
+### Essential Tools
+- **Build System:** [Yocto SDK Installation](Yocto-SDK-Installation.md)
+- **Board Programming:** [Flashing Guide](Flashing-an-Edge-board-with-a-Yocto-Embedded-Linux-image.md)
+- **Build Management:** [Production vs Development](Moving-between-Production-and-Development-builds.md)
+
+### Private Repository Support
+- [Private-Repository-Builds](Private-Repository-Builds.md) - SSH key setup
+- [Building-with-Private-Repositories](Building-with-Private-Repositories.md) - Complete guide
+
+---
+
+## 🆘 **Support & Troubleshooting**
+
+### Quick Help
+- **Boot Issues:** [Debugging-and-Troubleshooting](Development-Workflows/Debugging-and-Troubleshooting.md)
+- **Registration Issues:** [Troubleshooting Registration](Troubleshooting:-(Re‐)registering-with-Foundries.io.md)
+- **Performance Issues:** [Boot-Profiling-Guide](Development-Workflows/Boot-Profiling-Guide.md)
+
+### Contact Support
+- **Email:** info@dynamicdevices.co.uk
+- **GitHub Issues:** [Technical problems with reproducible steps](https://github.com/DynamicDevices/meta-dynamicdevices/issues)
+- **Documentation:** This wiki for self-service solutions
+
+---
+
+## 📋 **Engineer's Workflow Checklist**
+
+### New Project Setup (First Time)
+- [ ] Complete [Quick-Start](Quick-Start/) guides (30 minutes)
+- [ ] Read hardware reference for your board (10 minutes)  
+- [ ] Set up [development environment](Quick-Start/03-Development-Environment-Setup.md) (15 minutes)
+- [ ] Test [build and flash](Development-Workflows/Building-and-Flashing.md) workflow (30 minutes)
+
+### Daily Development Cycle
+- [ ] Make code changes
+- [ ] [Build and flash](Development-Workflows/Building-and-Flashing.md) (5-15 minutes)
+- [ ] [Test and validate](Development-Workflows/Testing-and-Validation.md) (5-10 minutes)
+- [ ] [Debug issues](Development-Workflows/Debugging-and-Troubleshooting.md) if needed
+
+### Feature Integration
+- [ ] Check [Feature-Guides](Feature-Guides/) for your specific needs
+- [ ] Follow integration guide step-by-step
+- [ ] Validate with [testing procedures](Development-Workflows/Testing-and-Validation.md)
+
+---
+
+## 🎯 **Quick Navigation by Task**
+
+| I want to... | Go to... |
+|---------------|----------|
+| **Get my board working** | [Quick-Start](Quick-Start/) |
+| **Build and program** | [Building-and-Flashing](Development-Workflows/Building-and-Flashing.md) |
+| **Find a GPIO pin** | [Hardware-Reference](Hardware-Reference/) |
+| **Add audio support** | [Audio-Development](Feature-Guides/Audio-Development.md) |
+| **Fix boot problems** | [Debugging-and-Troubleshooting](Development-Workflows/Debugging-and-Troubleshooting.md) |
+| **Set up WiFi** | [Wireless-Configuration](Feature-Guides/Wireless-Configuration.md) |
+| **Optimize performance** | [Boot-Profiling-Guide](Development-Workflows/Boot-Profiling-Guide.md) |
+| **Deploy to production** | [Advanced-Topics](Advanced-Topics/) |
+
+---
+
+**💡 Pro Tip:** Bookmark the [Hardware-Reference](Hardware-Reference/) and [Development-Workflows](Development-Workflows/) sections - you'll use them daily!
