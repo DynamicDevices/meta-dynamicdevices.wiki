@@ -96,6 +96,10 @@ For production scenarios where you need to program multiple boards:
 - `-o, --output DIR` - Output directory
 - `-l, --list-targets` - List available targets and exit
 - `-c, --configure` - Interactive configuration setup
+- `--program` - Automatically program board after download
+- `--continuous` - Continuous programming mode for multiple boards
+- `--mfgfolder DIR` - Custom folder containing boot firmware files
+- `--force` - Force re-download even if files exist locally
 - `-h, --help` - Show help message
 
 **Examples:**
@@ -108,6 +112,15 @@ For production scenarios where you need to program multiple boards:
 
 # Use configured defaults
 ./scripts/fio-program-board.sh 1975
+
+# Download and program automatically
+./scripts/fio-program-board.sh --factory dynamic-devices --machine imx8mm-jaguar-sentai 1451 --program
+
+# Use custom boot firmware files
+./scripts/fio-program-board.sh --factory dynamic-devices --machine imx8mm-jaguar-sentai 1451 --program --mfgfolder ./custom-boot-files
+
+# Continuous programming mode with custom boot files
+./scripts/fio-program-board.sh --factory dynamic-devices --machine imx8mm-jaguar-sentai --continuous --mfgfolder ./custom-boot-files
 ```
 
 ### Programming Script Options
@@ -253,6 +266,39 @@ sudo ./uuu full_image.uuu
 ```
 
 ## Advanced Usage
+
+### Custom Boot Firmware Files (`--mfgfolder`)
+
+The `--mfgfolder` option allows you to use custom boot firmware files instead of the default ones from Foundries.io. This is useful for:
+
+- **Board-specific optimizations**: Custom bootloader configurations
+- **Development testing**: Testing new bootloader versions
+- **Recovery scenarios**: Using known-good bootloader files
+- **Hardware bring-up**: Custom firmware for new board revisions
+
+**Required files in custom folder:**
+- `imx-boot-mfgtool` - Manufacturing/recovery bootloader
+- `u-boot-mfgtool.itb` - Manufacturing U-Boot image
+
+**Example usage:**
+```bash
+# Create custom boot files directory
+mkdir -p custom-boot-files
+
+# Copy your custom files (replace with actual custom files)
+cp /path/to/your/imx-boot-mfgtool custom-boot-files/
+cp /path/to/your/u-boot-mfgtool.itb custom-boot-files/
+
+# Download and program with custom boot files
+./scripts/fio-program-board.sh --factory dynamic-devices --machine imx8mm-jaguar-sentai 1451 --program --mfgfolder custom-boot-files
+```
+
+**How it works:**
+1. Downloads the standard Foundries.io build artifacts
+2. Extracts the mfgtool-files package
+3. Copies your custom boot files to override the defaults
+4. Programs using the original UUU scripts with your custom boot firmware
+5. Preserves all other artifacts (system image, device tree, etc.)
 
 ### Custom Output Directory
 ```bash

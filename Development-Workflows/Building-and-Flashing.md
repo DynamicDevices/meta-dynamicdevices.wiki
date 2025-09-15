@@ -72,11 +72,49 @@ ls build/tmp/deploy/images/${KAS_MACHINE}/
 ### Method 1: Automated Script (Recommended)
 ```bash
 # Using local build
-./scripts/program-board-local.sh ${KAS_MACHINE}
+./scripts/program-local-build.sh --machine ${KAS_MACHINE}
 
 # Using Foundries.io build  
 ./scripts/fio-program-board.sh --machine ${KAS_MACHINE} --program
+
+# Using custom boot firmware files (local build)
+./scripts/program-local-build.sh --machine ${KAS_MACHINE} --mfgfolder ./custom-boot-files
+
+# Using custom boot firmware files (Foundries.io build)
+./scripts/fio-program-board.sh --machine ${KAS_MACHINE} --program --mfgfolder ./custom-boot-files
 ```
+
+### Custom Boot Firmware Support (`--mfgfolder`)
+
+Both programming scripts support the `--mfgfolder` option for using custom boot firmware files. This is useful for:
+
+- **Board-specific optimizations**: Custom bootloader configurations
+- **Development testing**: Testing new bootloader versions
+- **Recovery scenarios**: Using known-good bootloader files
+- **Hardware bring-up**: Custom firmware for new board revisions
+
+**Required files in custom folder:**
+- `imx-boot-mfgtool` - Manufacturing/recovery bootloader
+- `u-boot-mfgtool.itb` - Manufacturing U-Boot image
+
+**Example setup:**
+```bash
+# Create custom boot files directory
+mkdir -p custom-boot-files
+
+# Copy your custom files (replace with actual custom files)
+cp /path/to/your/imx-boot-mfgtool custom-boot-files/
+cp /path/to/your/u-boot-mfgtool.itb custom-boot-files/
+
+# Program with custom boot files
+./scripts/program-local-build.sh --machine ${KAS_MACHINE} --mfgfolder custom-boot-files
+```
+
+**How it works:**
+- **Local builds**: Creates temporary symbolic links and modified UUU script
+- **Foundries.io builds**: Copies custom files to override defaults in mfgtool package
+- **Both methods**: Preserve original UUU scripts and system images
+- **Clean operation**: No permanent modifications to original files
 
 ### Method 2: Manual UUU Programming
 ```bash
@@ -117,7 +155,7 @@ gunzip -c build/tmp/deploy/images/${KAS_MACHINE}/lmp-factory-image-${KAS_MACHINE
 kas shell kas/lmp-dynamicdevices.yml -c "bitbake lmp-factory-image"
 
 # 3. Quick program (2-5 minutes)
-./scripts/program-board-local.sh ${KAS_MACHINE}
+./scripts/program-local-build.sh --machine ${KAS_MACHINE}
 
 # 4. Test on board
 
