@@ -377,5 +377,5 @@ For ongoing development, consider:
 
 - [Foundries.io Platform Overview](https://foundries.io/platform/)
 - [fioctl Documentation](https://docs.foundries.io/latest/user-guide/fioctl/)
-- [Board-Specific Hardware Documentation](../docs/projects/)
+- [Board-Specific Hardware Documentation](../Hardware-Reference/)
 - [UUU Programming Tool Documentation](https://github.com/NXPmicro/mfgtools)

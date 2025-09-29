@@ -491,7 +491,7 @@ sudo tail -f /var/log/setup-wowlan.log
 ### Tools and Documentation
 - **Serial Logging**: `scripts/boot-timing-suite.sh` - Complete workflow
 - **Documentation**: `scripts/BOOT_TIMING_README.md` - Detailed usage guide
-- **Context**: `docs/projects/boot-optimization-context.md` - Systematic approach
+- **Context**: `context/MAIN_CONTEXT.md` - Project overview and configuration
 
 # Troubleshooting
 

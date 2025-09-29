@@ -3,7 +3,7 @@
 **GitHub**: [Edge AI Milestone](https://github.com/DynamicDevices/meta-dynamicdevices/milestone/1)
 
 ## Hardware
-- **SoC**: i.MX8MM (Cortex-A53), **Audio**: TAS2563 dual-chip
+- **SoC**: i.MX8MM (Cortex-A53), **Audio**: TAS2563 dual-chip, USB audio gadget
 - **Wireless**: IW612 (WiFi 6, BT 5.4, 802.15.4)
 - **Sensors**: BGT60TR13C radar, LIS2DH12, SHT40, **Power**: STUSB4500
 
@@ -15,7 +15,14 @@
 - **Driver**: Android TAS2563 with firmware support (`tas2563_uCDSP.bin`)
 - **ALSA**: Stereo capture, 48kHz/16-bit, container support
 - **PulseAudio**: System-wide, Unix socket, Docker integration
+- **USB Audio Gadget**: Debugging feature (disabled by default)
 - **Testing**: `scripts/detect-audio-hardware.sh`, `scripts/test-tas2563-mics.sh`
+
+## USB Audio Gadget (Debugging) 🔧
+- **Purpose**: Board appears as USB audio device to host computer
+- **Service**: `usb-audio-gadget.service` (disabled by default)
+- **Usage**: `sudo systemctl start usb-audio-gadget.service`
+- **Manual**: `sudo setup-usb-audio-gadget setup`
 
 ## Wireless ✅
 - **IW612**: WiFi 6, BT 5.4, 802.15.4 concurrent operation
@@ -38,5 +45,5 @@ sensors
 ```
 
 ## Documentation
-- **Main**: `docs/context/MAIN_CONTEXT.md`
+- **Main**: `context/MAIN_CONTEXT.md`
 - **Wiki**: `wiki/Edge-AI-Board.md`

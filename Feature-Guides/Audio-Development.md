@@ -26,6 +26,7 @@ arecord -l                         # Capture devices
 # Card 0: tas2563audio (TAS2563 playback)
 # Card 1: micfilaudio (PDM microphone capture)  
 # Card 2: Loopback (software loopback)
+# USB Audio Gadget: Appears when enabled for debugging
 ```
 
 ## 🔧 Basic Audio Setup
@@ -298,6 +299,38 @@ cat /proc/interrupts | grep audio # Check interrupt load
 - [ ] **Custom routing** - ALSA configuration working
 - [ ] **Low latency** - Real-time audio processing
 - [ ] **Application integration** - GStreamer/ALSA APIs working
+
+## 🔧 USB Audio Gadget (Debugging)
+
+### Overview
+The USB Audio Gadget feature allows the board to appear as a USB audio device to a host computer. This is useful for debugging audio issues and testing audio routing.
+
+### Configuration
+- **Purpose**: Debugging only - disabled by default
+- **Audio Format**: 48kHz, 16-bit, stereo
+- **Functions**: Separate playback and capture
+
+### Usage
+```bash
+# Enable USB audio gadget for debugging session
+sudo systemctl start usb-audio-gadget.service
+
+# Check status
+setup-usb-audio-gadget status
+
+# Manual control
+sudo setup-usb-audio-gadget setup    # Enable
+sudo setup-usb-audio-gadget stop     # Disable
+
+# Disable after debugging
+sudo systemctl stop usb-audio-gadget.service
+```
+
+### Host Computer Detection
+When enabled, the board will appear as "Jaguar Sentai USB Audio" on the host computer:
+- **Linux**: Shows in `aplay -l` and PulseAudio
+- **Windows**: Appears in Sound control panel
+- **macOS**: Shows in Audio MIDI Setup
 
 ## 🔄 Next Steps
 

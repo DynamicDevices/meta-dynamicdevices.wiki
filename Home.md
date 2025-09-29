@@ -43,7 +43,7 @@ This wiki provides **engineer-focused documentation** for Dynamic Devices Edge C
 ### Board-Specific Quick References
 | Board | SoC | Key Features | Pinout Guide |
 |-------|-----|--------------|--------------|
-| **Edge AI** | i.MX8MM | Audio, Sensors, Radar | [Edge-AI-Pinout-and-Interfaces](Hardware-Reference/Edge-AI-Pinout-and-Interfaces.md) |
+| **Edge AI** | i.MX8MM | Audio, USB Audio Gadget, Sensors, Radar | [Edge-AI-Pinout-and-Interfaces](Hardware-Reference/Edge-AI-Pinout-and-Interfaces.md) |
 | **Edge EInk** | i.MX93 | E-Ink, Low Power, Security | [Edge-EInk-Pinout-and-Interfaces](Hardware-Reference/Edge-EInk-Pinout-and-Interfaces.md) |
 
 ### Detailed Hardware Specs
