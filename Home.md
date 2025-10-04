@@ -75,6 +75,10 @@ This wiki provides **engineer-focused documentation** for Dynamic Devices Edge C
 - [Onboarding-to-WiFi-with-BLE-Serial-using-Improv](Onboarding-to-WiFi-with-BLE-Serial-using-Improv.md) - WiFi setup via Bluetooth
 - [Securing-Edge-Boards](Securing-Edge-Boards.md) - Security implementation
 
+### Power Optimization Guides
+- [Power Analysis Tools Guide](Development-Workflows/Power-Analysis-Tools-Guide.md) - Comprehensive power analysis for DEV_MODE builds
+- [Power Analysis Quick Reference](Development-Workflows/Power-Analysis-Quick-Reference.md) - Essential commands and workflow
+
 **🎯 Focus:** Complete implementation guides for specific functionality
 
 ---
@@ -99,6 +103,8 @@ This wiki provides **engineer-focused documentation** for Dynamic Devices Edge C
 - **Build System:** [Yocto SDK Installation](Yocto-SDK-Installation.md)
 - **Board Programming:** [Flashing Guide](Flashing-an-Edge-board-with-a-Yocto-Embedded-Linux-image.md)
 - **Build Management:** [Production vs Development](Moving-between-Production-and-Development-builds.md)
+- **Power Analysis:** [Power Analysis Tools Guide](Development-Workflows/Power-Analysis-Tools-Guide.md)
+- **Quick Reference:** [Power Analysis Quick Reference](Development-Workflows/Power-Analysis-Quick-Reference.md)
 
 ### Private Repository Support
 - [Private-Repository-Builds](Private-Repository-Builds.md) - SSH key setup
