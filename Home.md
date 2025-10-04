@@ -64,7 +64,10 @@ This wiki provides **engineer-focused documentation** for Dynamic Devices Edge C
 | Feature | Boards | Guide |
 |---------|--------|-------|
 | **Audio System** | Edge AI | [Audio-Development](Feature-Guides/Audio-Development.md) |
+| **USB Audio Integration** | Edge AI | [USB-Audio-Integration](USB-Audio-Integration.md) |
 | **Wireless** | All | [Wireless-Configuration](Feature-Guides/Wireless-Configuration.md) |
+| **IW612 WiFi/BT** | Edge AI | [IW612-Power-Management-Fix](IW612-Power-Management-Fix.md) |
+| **E-Ink Display** | Edge EInk | [E-Ink-Display-Testing](E-Ink-Display-Testing.md) |
 | **Security** | Edge EInk | [Security-and-Encryption](Feature-Guides/Security-and-Encryption.md) |
 | **Power Management** | Edge EInk | [Edge-EInk-Power-Management](Edge-EInk-Power-Management.md) |
 
@@ -107,6 +110,7 @@ This wiki provides **engineer-focused documentation** for Dynamic Devices Edge C
 
 ### Quick Help
 - **Boot Issues:** [Debugging-and-Troubleshooting](Development-Workflows/Debugging-and-Troubleshooting.md)
+- **Hardware Issues:** [Hardware-Troubleshooting](Hardware-Troubleshooting.md)
 - **Serial Port Issues:** [Serial-Port-Configuration](Serial-Port-Configuration.md)
 - **Registration Issues:** [Troubleshooting Registration](Troubleshooting:-(Re‐)registering-with-Foundries.io.md)
 - **Performance Issues:** [Boot-Profiling-Guide](Development-Workflows/Boot-Profiling-Guide.md)
