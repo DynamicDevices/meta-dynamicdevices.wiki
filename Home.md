@@ -49,6 +49,7 @@ This wiki provides **engineer-focused documentation** for Dynamic Devices Edge C
 ### Detailed Hardware Specs
 - [Edge-AI-Board](Hardware-Reference/Edge-AI-Board.md) - Complete hardware documentation
 - [Edge-EInk-Board](Hardware-Reference/Edge-EInk-Board.md) - Complete hardware documentation  
+- [Serial-Port-Configuration](Serial-Port-Configuration.md) - LPUART setup and troubleshooting
 - [Edge-EV-Board](Edge-EV-Board.md) - Clean energy management
 - [Edge-GW-Board](Edge-GW-Board.md) - Communications gateway
 
@@ -106,6 +107,7 @@ This wiki provides **engineer-focused documentation** for Dynamic Devices Edge C
 
 ### Quick Help
 - **Boot Issues:** [Debugging-and-Troubleshooting](Development-Workflows/Debugging-and-Troubleshooting.md)
+- **Serial Port Issues:** [Serial-Port-Configuration](Serial-Port-Configuration.md)
 - **Registration Issues:** [Troubleshooting Registration](Troubleshooting:-(Re‐)registering-with-Foundries.io.md)
 - **Performance Issues:** [Boot-Profiling-Guide](Development-Workflows/Boot-Profiling-Guide.md)
 
