@@ -12,9 +12,9 @@ This wiki provides **engineer-focused documentation** for Dynamic Devices Edge C
 
 | Guide | Time | Purpose |
 |-------|------|---------|
-| [01-Board-Setup-Checklist](Quick-Start/01-Board-Setup-Checklist.md) | 5 min | Power on, validate hardware |
-| [02-First-Boot-Validation](Quick-Start/02-First-Boot-Validation.md) | 10 min | Login, test basic functionality |
-| [03-Development-Environment-Setup](Quick-Start/03-Development-Environment-Setup.md) | 15 min | Tools, SSH, build environment |
+| [01-Board-Setup-Checklist](Quick-Start-01-Board-Setup-Checklist) | 5 min | Power on, validate hardware |
+| [02-First-Boot-Validation](Quick-Start-02-First-Boot-Validation) | 10 min | Login, test basic functionality |
+| [03-Development-Environment-Setup](Quick-Start-03-Development-Environment-Setup) | 15 min | Tools, SSH, build environment |
 
 **✅ Success criteria:** SSH access, network connectivity, build environment ready
 
@@ -26,11 +26,11 @@ This wiki provides **engineer-focused documentation** for Dynamic Devices Edge C
 
 | Workflow | Frequency | Purpose |
 |----------|-----------|---------|
-| [Building-and-Flashing](Development-Workflows/Building-and-Flashing.md) | Daily | Core development cycle |
-| [Board-Programming-with-Foundries-Builds](Development-Workflows/Board-Programming-with-Foundries-Builds.md) | Daily | Use pre-built images |
-| [Testing-and-Validation](Development-Workflows/Testing-and-Validation.md) | Per feature | Validate functionality |
-| [Debugging-and-Troubleshooting](Development-Workflows/Debugging-and-Troubleshooting.md) | As needed | Fix problems fast |
-| [Boot-Profiling-Guide](Development-Workflows/Boot-Profiling-Guide.md) | Optimization | Performance tuning |
+| [Building-and-Flashing](Development-Workflows-Building-and-Flashing) | Daily | Core development cycle |
+| [Board-Programming-with-Foundries-Builds](Development-Workflows-Board-Programming-with-Foundries-Builds) | Daily | Use pre-built images |
+| [Testing-and-Validation](Testing-and-Validation) | Per feature | Validate functionality |
+| [Debugging-and-Troubleshooting](Development-Workflows-Debugging-and-Troubleshooting) | As needed | Fix problems fast |
+| [Boot-Profiling-Guide](Development-Workflows-Boot-Profiling-Guide) | Optimization | Performance tuning |
 
 **🎯 Focus:** Get things done efficiently with minimal friction
 
@@ -43,12 +43,12 @@ This wiki provides **engineer-focused documentation** for Dynamic Devices Edge C
 ### Board-Specific Quick References
 | Board | SoC | Key Features | Pinout Guide |
 |-------|-----|--------------|--------------|
-| **Edge AI** | i.MX8MM | Audio, USB Audio Gadget, Sensors, Radar | [Edge-AI-Pinout-and-Interfaces](Hardware-Reference/Edge-AI-Pinout-and-Interfaces.md) |
-| **Edge EInk** | i.MX93 | E-Ink, Low Power, Security | [Edge-EInk-Pinout-and-Interfaces](Hardware-Reference/Edge-EInk-Pinout-and-Interfaces.md) |
+| **Edge AI** | i.MX8MM | Audio, USB Audio Gadget, Sensors, Radar | [Edge-AI-Pinout-and-Interfaces](Hardware-Reference-Edge-AI-Pinout-and-Interfaces) |
+| **Edge EInk** | i.MX93 | E-Ink, Low Power, Security | [Edge-EInk-Pinout-and-Interfaces](Hardware-Reference-Edge-EInk-Pinout-and-Interfaces) |
 
 ### Detailed Hardware Specs
-- [Edge-AI-Board](Hardware-Reference/Edge-AI-Board.md) - Complete hardware documentation
-- [Edge-EInk-Board](Hardware-Reference/Edge-EInk-Board.md) - Complete hardware documentation  
+- [Edge-AI-Board](Hardware-Reference-Edge-AI-Board) - Complete hardware documentation
+- [Edge-EInk-Board](Hardware-Reference-Edge-EInk-Board) - Complete hardware documentation  
 - [Serial-Port-Configuration](Serial-Port-Configuration.md) - LPUART setup and troubleshooting
 - [Edge-EV-Board](Edge-EV-Board.md) - Clean energy management
 - [Edge-GW-Board](Edge-GW-Board.md) - Communications gateway
@@ -63,12 +63,12 @@ This wiki provides **engineer-focused documentation** for Dynamic Devices Edge C
 
 | Feature | Boards | Guide |
 |---------|--------|-------|
-| **Audio System** | Edge AI | [Audio-Development](Feature-Guides/Audio-Development.md) |
+| **Audio System** | Edge AI | [Audio-Development](Feature-Guides-Audio-Development) |
 | **USB Audio Integration** | Edge AI | [USB-Audio-Integration](USB-Audio-Integration.md) |
-| **Wireless** | All | [Wireless-Configuration](Feature-Guides/Wireless-Configuration.md) |
+| **Wireless** | All | [Wireless-Configuration](Feature-Guides-Wireless-Configuration) |
 | **IW612 WiFi/BT** | Edge AI | [IW612-Power-Management-Fix](IW612-Power-Management-Fix.md) |
 | **E-Ink Display** | Edge EInk | [E-Ink-Display-Testing](E-Ink-Display-Testing.md) |
-| **Security** | Edge EInk | [Security-and-Encryption](Feature-Guides/Security-and-Encryption.md) |
+| **Security** | Edge EInk | [Security-and-Encryption](Feature-Guides-Security-and-Encryption) |
 | **Power Management** | Edge EInk | [Edge-EInk-Power-Management](Edge-EInk-Power-Management.md) |
 
 ### Integration Guides
@@ -76,8 +76,8 @@ This wiki provides **engineer-focused documentation** for Dynamic Devices Edge C
 - [Securing-Edge-Boards](Securing-Edge-Boards.md) - Security implementation
 
 ### Power Optimization Guides
-- [Power Analysis Tools Guide](Development-Workflows/Power-Analysis-Tools-Guide.md) - Comprehensive power analysis for DEV_MODE builds
-- [Power Analysis Quick Reference](Development-Workflows/Power-Analysis-Quick-Reference.md) - Essential commands and workflow
+- [Power Analysis Tools Guide](Development-Workflows-Power-Analysis-Tools-Guide) - Comprehensive power analysis for DEV_MODE builds
+- [Power Analysis Quick Reference](Development-Workflows-Power-Analysis-Quick-Reference) - Essential commands and workflow
 
 **🎯 Focus:** Complete implementation guides for specific functionality
 
@@ -89,8 +89,8 @@ This wiki provides **engineer-focused documentation** for Dynamic Devices Edge C
 
 | Topic | Purpose | Guide |
 |-------|---------|-------|
-| **CI/CD Setup** | Automated builds | [CI-CD-Setup-Guide](Advanced-Topics/CI-CD-Setup-Guide.md) |
-| **CM33 Firmware** | Cortex-M33 development | [CM33-Firmware-Guide](Advanced-Topics/CM33-Firmware-Guide.md) |
+| **CI/CD Setup** | Automated builds | [CI-CD-Setup-Guide](Advanced-Topics-CI-CD-Setup-Guide) |
+| **CM33 Firmware** | Cortex-M33 development | [CM33-Firmware-Guide](Advanced-Topics-CM33-Firmware-Guide) |
 | **Private Builds** | Custom repositories | [Building-with-Private-Repositories](Building-with-Private-Repositories.md) |
 
 **🎯 Focus:** Advanced customization and production deployment
@@ -103,8 +103,8 @@ This wiki provides **engineer-focused documentation** for Dynamic Devices Edge C
 - **Build System:** [Yocto SDK Installation](Yocto-SDK-Installation.md)
 - **Board Programming:** [Flashing Guide](Flashing-an-Edge-board-with-a-Yocto-Embedded-Linux-image.md)
 - **Build Management:** [Production vs Development](Moving-between-Production-and-Development-builds.md)
-- **Power Analysis:** [Power Analysis Tools Guide](Development-Workflows/Power-Analysis-Tools-Guide.md)
-- **Quick Reference:** [Power Analysis Quick Reference](Development-Workflows/Power-Analysis-Quick-Reference.md)
+- **Power Analysis:** [Power Analysis Tools Guide](Development-Workflows-Power-Analysis-Tools-Guide)
+- **Quick Reference:** [Power Analysis Quick Reference](Development-Workflows-Power-Analysis-Quick-Reference)
 
 ### Private Repository Support
 - [Private-Repository-Builds](Private-Repository-Builds.md) - SSH key setup
@@ -115,11 +115,11 @@ This wiki provides **engineer-focused documentation** for Dynamic Devices Edge C
 ## 🆘 **Support & Troubleshooting**
 
 ### Quick Help
-- **Boot Issues:** [Debugging-and-Troubleshooting](Development-Workflows/Debugging-and-Troubleshooting.md)
+- **Boot Issues:** [Debugging-and-Troubleshooting](Development-Workflows-Debugging-and-Troubleshooting)
 - **Hardware Issues:** [Hardware-Troubleshooting](Hardware-Troubleshooting.md)
 - **Serial Port Issues:** [Serial-Port-Configuration](Serial-Port-Configuration.md)
 - **Registration Issues:** [Troubleshooting Registration](Troubleshooting:-(Re‐)registering-with-Foundries.io.md)
-- **Performance Issues:** [Boot-Profiling-Guide](Development-Workflows/Boot-Profiling-Guide.md)
+- **Performance Issues:** [Boot-Profiling-Guide](Development-Workflows-Boot-Profiling-Guide)
 
 ### Contact Support
 - **Email:** info@dynamicdevices.co.uk
@@ -133,19 +133,19 @@ This wiki provides **engineer-focused documentation** for Dynamic Devices Edge C
 ### New Project Setup (First Time)
 - [ ] Complete [Quick-Start](Quick-Start/) guides (30 minutes)
 - [ ] Read hardware reference for your board (10 minutes)  
-- [ ] Set up [development environment](Quick-Start/03-Development-Environment-Setup.md) (15 minutes)
-- [ ] Test [build and flash](Development-Workflows/Building-and-Flashing.md) workflow (30 minutes)
+- [ ] Set up [development environment](Quick-Start-03-Development-Environment-Setup) (15 minutes)
+- [ ] Test [build and flash](Development-Workflows-Building-and-Flashing) workflow (30 minutes)
 
 ### Daily Development Cycle
 - [ ] Make code changes
-- [ ] [Build and flash](Development-Workflows/Building-and-Flashing.md) (5-15 minutes)
-- [ ] [Test and validate](Development-Workflows/Testing-and-Validation.md) (5-10 minutes)
-- [ ] [Debug issues](Development-Workflows/Debugging-and-Troubleshooting.md) if needed
+- [ ] [Build and flash](Development-Workflows-Building-and-Flashing) (5-15 minutes)
+- [ ] [Test and validate](Testing-and-Validation) (5-10 minutes)
+- [ ] [Debug issues](Development-Workflows-Debugging-and-Troubleshooting) if needed
 
 ### Feature Integration
 - [ ] Check [Feature-Guides](Feature-Guides/) for your specific needs
 - [ ] Follow integration guide step-by-step
-- [ ] Validate with [testing procedures](Development-Workflows/Testing-and-Validation.md)
+- [ ] Validate with [testing procedures](Testing-and-Validation)
 
 ---
 
@@ -154,12 +154,12 @@ This wiki provides **engineer-focused documentation** for Dynamic Devices Edge C
 | I want to... | Go to... |
 |---------------|----------|
 | **Get my board working** | [Quick-Start](Quick-Start/) |
-| **Build and program** | [Building-and-Flashing](Development-Workflows/Building-and-Flashing.md) |
+| **Build and program** | [Building-and-Flashing](Development-Workflows-Building-and-Flashing) |
 | **Find a GPIO pin** | [Hardware-Reference](Hardware-Reference/) |
-| **Add audio support** | [Audio-Development](Feature-Guides/Audio-Development.md) |
-| **Fix boot problems** | [Debugging-and-Troubleshooting](Development-Workflows/Debugging-and-Troubleshooting.md) |
-| **Set up WiFi** | [Wireless-Configuration](Feature-Guides/Wireless-Configuration.md) |
-| **Optimize performance** | [Boot-Profiling-Guide](Development-Workflows/Boot-Profiling-Guide.md) |
+| **Add audio support** | [Audio-Development](Feature-Guides-Audio-Development) |
+| **Fix boot problems** | [Debugging-and-Troubleshooting](Development-Workflows-Debugging-and-Troubleshooting) |
+| **Set up WiFi** | [Wireless-Configuration](Feature-Guides-Wireless-Configuration) |
+| **Optimize performance** | [Boot-Profiling-Guide](Development-Workflows-Boot-Profiling-Guide) |
 | **Deploy to production** | [Advanced-Topics](Advanced-Topics/) |
 
 ---
