@@ -135,10 +135,23 @@ EINK_VDD    | 3.3V    | 0mA     | 50mA    | E-Ink display
 
 ### Power Controller (MCXC143VFM)
 ```bash
-# Function: External radio power management
-# Interface: I2C (address TBD)
-# Controls: WiFi/BT module power sequencing
-# Features: Automatic power-on/off based on system state
+# Function: System power management and battery monitoring
+# MCU: NXP MCXC143VFM (Arm Cortex-M0+)
+# Firmware: Zephyr RTOS with MCUboot bootloader
+# Interface: UART (LPUART7) via /dev/ttyLP2 @ 115200 baud
+# Pinout: GPIO_IO08 (TX), GPIO_IO09 (RX)
+
+# Features:
+# - WiFi/BT module power sequencing
+# - Battery monitoring and management
+# - 5-year battery life optimization
+# - Firmware updates via MCUmgr over UART
+# - ECDSA P256 signed firmware support
+
+# Management Commands:
+# mcumgr -c pmu image list      # Check firmware version
+# mcumgr -c pmu image upload    # Update firmware
+# mcumgr -c pmu reset           # Restart PMU
 ```
 
 ## 🛡️ Security Features
