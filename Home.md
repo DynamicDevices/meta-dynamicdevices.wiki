@@ -31,6 +31,8 @@ This wiki provides **engineer-focused documentation** for Dynamic Devices Edge C
 | [Testing-and-Validation](Testing-and-Validation) | Per feature | Validate functionality |
 | [Debugging-and-Troubleshooting](Development-Workflows-Debugging-and-Troubleshooting) | As needed | Fix problems fast |
 | [Boot-Profiling-Guide](Development-Workflows-Boot-Profiling-Guide) | Optimization | Performance tuning |
+| [Recipe-Development-Guide](Development-Workflows-Recipe-Development-Guide) | As needed | Create/modify Yocto recipes |
+| [Build-Monitoring-Guide](Development-Workflows-Build-Monitoring-Guide) | As needed | Monitor builds, debug failures |
 
 **🎯 Focus:** Get things done efficiently with minimal friction
 
