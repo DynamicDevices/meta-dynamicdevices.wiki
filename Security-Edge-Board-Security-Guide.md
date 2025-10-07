@@ -25,6 +25,18 @@ Currently by default the lmp-dynamicdevices distribution (and dependent distribu
 
 The SSH server can be removed from a built by removing this `IMAGE_FEATURE`.
 
+## SSH Security Hardening ✅
+
+**IMPORTANT**: SSH access has been hardened for security compliance:
+
+- **Root Login**: Completely disabled (`PermitRootLogin no`)
+- **Password Authentication**: Disabled - SSH keys required (`PasswordAuthentication no`)
+- **User Restrictions**: Only `fio` user permitted (`AllowUsers fio`)
+- **Security Banner**: Legal notice displayed before login
+- **Connection Limits**: MaxAuthTries=3, MaxSessions=5
+
+For complete details, see: [SSH Security Hardening Documentation](../docs/security/SSH_SECURITY_HARDENING.md)
+
 By default an image has the login and password `fio` / `fio` with `sudo` enabled for the `fio` user.
 
 Current We use `fiotest` during the board OTAU (over the air update) process to set a custom password for the `fio` user based on the SOC UID. (This may change in future to make use of public key cryptography and the SE050 TPM)
