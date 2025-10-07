@@ -293,7 +293,7 @@ MACHINE_FEATURES:remove = "el133uf1"
 - [KAS Container Documentation](https://kas.readthedocs.io/en/latest/userguide.html#container-usage)
 - [GitHub SSH Key Setup](https://docs.github.com/en/authentication/connecting-to-github-with-ssh)
 - [Yocto Fetcher Documentation](https://docs.yoctoproject.org/bitbake/2.6/bitbake-user-manual/bitbake-user-manual-fetching.html#git-fetcher-git)
-- [Dynamic Devices Build Scripts](../scripts/README.md)
+- **Build Scripts**: See scripts/ folder in project root for build automation
 
 ---
 

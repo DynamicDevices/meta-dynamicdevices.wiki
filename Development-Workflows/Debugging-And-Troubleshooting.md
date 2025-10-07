@@ -308,7 +308,7 @@ cat /proc/cpuinfo >> hardware-info.txt
 ### Support Channels
 - **GitHub Issues:** Technical problems with reproducible steps
 - **Email Support:** info@dynamicdevices.co.uk
-- **Documentation:** Check [Advanced-Topics/](../Advanced-Topics/) for complex issues
+- **Documentation:** Check [[Advanced-Topics-Cm33-Firmware-Guide|Advanced Topics]] for complex issues
 
 ---
 **💡 Pro Tip:** Keep a "known-good" image backup for each board - it's the fastest way to determine if issues are hardware or software related!

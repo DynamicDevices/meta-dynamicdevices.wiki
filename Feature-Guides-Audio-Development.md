@@ -2,7 +2,7 @@
 
 **Board Support:** Edge AI (imx8mm-jaguar-sentai) - TAS2563 Audio Codec  
 **⏱️ Time Required:** 15-45 minutes depending on complexity  
-**Prerequisites:** Board booted and validated from [Quick-Start](../Quick-Start/)
+**Prerequisites:** Board booted and validated from [[Quick-Start-01-Board-Setup-Checklist|Quick Start]]
 
 ## 🎵 Audio System Overview
 
@@ -334,11 +334,11 @@ When enabled, the board will appear as "Jaguar Sentai USB Audio" on the host com
 
 ## 🔄 Next Steps
 
-**Basic audio working?** → Try [Wireless-Configuration.md](Wireless-Configuration.md) for Bluetooth audio
+**Basic audio working?** → Try [[Wireless-Configuration|Wireless-Configuration.md]] for Bluetooth audio
 
-**Need custom processing?** → See [Advanced-Topics/](../Advanced-Topics/) for DSP development
+**Need custom processing?** → See [[Advanced-Topics-Cm33-Firmware-Guide|Advanced Topics]] for DSP development
 
-**Performance issues?** → Check [Development-Workflows/Debugging-and-Troubleshooting.md](../Development-Workflows/Debugging-and-Troubleshooting.md)
+**Performance issues?** → Check [[Development-Workflows-Debugging-and-Troubleshooting|Debugging and Troubleshooting]]
 
 ---
 **💡 Pro Tip:** Use `alsamixer` (ncurses interface) for interactive audio control - much easier than command-line amixer for testing!

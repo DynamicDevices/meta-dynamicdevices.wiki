@@ -69,9 +69,9 @@ jaguar-[board] login:
 
 ## 🔄 Next Steps
 
-**Board working?** → Continue to [02-First-Boot-Validation.md](02-First-Boot-Validation.md)
+**Board working?** → Continue to [[02-First-Boot-Validation|02-First-Boot-Validation.md]]
 
-**Issues?** → Check [Development-Workflows/Debugging-and-Troubleshooting.md](../Development-Workflows/Debugging-and-Troubleshooting.md)
+**Issues?** → Check [[Development-Workflows-Debugging-and-Troubleshooting|Debugging and Troubleshooting]]
 
 ---
 **💡 Pro Tip:** Save your working serial console session - you'll use it frequently during development!

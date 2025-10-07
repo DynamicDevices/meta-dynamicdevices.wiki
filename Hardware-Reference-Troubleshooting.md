@@ -107,7 +107,7 @@ gpio_set_value(GPIO2_IO16, 1);  // HIGH = right
 
 ## Serial Port Issues
 
-See [Serial-Port-Configuration](Serial-Port-Configuration) for complete LPUART troubleshooting.
+See [[Development-Setup-Serial-Port-Configuration]] for complete LPUART troubleshooting.
 
 ---
 

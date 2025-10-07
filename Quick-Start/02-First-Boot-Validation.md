@@ -1,7 +1,7 @@
 # First Boot Validation & Essential Tests
 
 **⏱️ Time Required:** 10-15 minutes  
-**Prerequisites:** Board booted to login prompt from [01-Board-Setup-Checklist.md](01-Board-Setup-Checklist.md)
+**Prerequisites:** Board booted to login prompt from [[01-Board-Setup-Checklist|01-Board-Setup-Checklist.md]]
 
 ## 🔐 Initial Login
 
@@ -153,11 +153,11 @@ top -n 1                # One-shot process list
 
 ## 🔄 Next Steps
 
-**All tests passed?** → Continue to [03-Development-Environment-Setup.md](03-Development-Environment-Setup.md)
+**All tests passed?** → Continue to [[03-Development-Environment-Setup|03-Development-Environment-Setup.md]]
 
-**Need to customize?** → See [Development-Workflows/Building-and-Flashing.md](../Development-Workflows/Building-and-Flashing.md)
+**Need to customize?** → See [[Development-Workflows-Building-and-Flashing|Building and Flashing]]
 
-**Hardware issues?** → Check [Hardware-Reference/](../Hardware-Reference/) for your specific board
+**Hardware issues?** → Check [[Hardware-Reference-Edge-EInk-Board|Hardware Reference]] for your specific board
 
 ---
 **💡 Pro Tip:** Document your board's IP address and any unique hardware characteristics for future reference!

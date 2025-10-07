@@ -1,7 +1,7 @@
 # Development Environment Setup
 
 **⏱️ Time Required:** 15-30 minutes  
-**Prerequisites:** Board validated from [02-First-Boot-Validation.md](02-First-Boot-Validation.md)
+**Prerequisites:** Board validated from [[02-First-Boot-Validation|02-First-Boot-Validation.md]]
 
 ## 🛠️ Essential Development Tools
 
@@ -203,11 +203,11 @@ fioctl targets list | head -5
 
 ## 🔄 Next Steps
 
-**Environment ready?** → Start with [Development-Workflows/Building-and-Flashing.md](../Development-Workflows/Building-and-Flashing.md)
+**Environment ready?** → Start with [[Development-Workflows-Building-and-Flashing|Building and Flashing]]
 
-**Want to customize?** → See [Feature-Guides/](../Feature-Guides/) for specific functionality
+**Want to customize?** → See [[Feature-Guides-Audio-Development|Feature Guides]] for specific functionality
 
-**Hardware integration?** → Check [Hardware-Reference/](../Hardware-Reference/) for your board
+**Hardware integration?** → Check [[Hardware-Reference-Edge-EInk-Board|Hardware Reference]] for your board
 
 ---
 **💡 Pro Tip:** Save your SSH config and build environment setup - you'll reuse this configuration across multiple projects!

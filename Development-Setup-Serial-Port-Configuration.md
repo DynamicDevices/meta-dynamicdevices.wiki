@@ -77,5 +77,5 @@ dmesg | grep -E "lpuart|ttyLP"
 
 ### References
 - i.MX93 Reference Manual Chapter 62 (LPUART)
-- [Board Programming](Board-Programming)
-- [Troubleshooting](Troubleshooting)
+- [[Board-Programming|Board Programming]]
+- [[Troubleshooting|Troubleshooting]]

@@ -1,7 +1,7 @@
 # Building and Flashing - Core Development Workflow
 
 **⏱️ Time Required:** 30-90 minutes (first build), 5-15 minutes (incremental)  
-**Prerequisites:** Development environment from [Quick-Start/03-Development-Environment-Setup.md](../Quick-Start/03-Development-Environment-Setup.md)
+**Prerequisites:** Development environment from [[Quick-Start-03-Development-Environment-Setup|Development Environment Setup]]
 
 ## 🚀 Quick Build & Flash (Most Common Workflow)
 
@@ -265,11 +265,11 @@ screen /dev/ttyUSB0 115200
 
 ## 🔄 Next Steps
 
-**Build successful?** → Test with [Testing-and-Validation.md](Testing-and-Validation.md)
+**Build successful?** → Test with [[Testing-And-Validation|Testing-and-Validation.md]]
 
-**Need debugging?** → See [Debugging-and-Troubleshooting.md](Debugging-and-Troubleshooting.md)
+**Need debugging?** → See [[Debugging-And-Troubleshooting|Debugging-and-Troubleshooting.md]]
 
-**Want to customize?** → Check [Feature-Guides/](../Feature-Guides/) for specific modifications
+**Want to customize?** → Check [[Feature-Guides-Audio-Development|Feature Guides]] for specific modifications
 
 ---
 **💡 Pro Tip:** Set up a dedicated build machine with fast SSD and lots of RAM - Yocto builds are I/O and CPU intensive!

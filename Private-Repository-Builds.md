@@ -66,6 +66,6 @@ The scripts use kas-container's built-in SSH support:
 
 ## See Also
 
-- [Complete Guide: Building with Private Repositories](../wiki/Building-with-Private-Repositories.md)
-- [Main README: Building from Source](../README.md#building-from-source)
+- [[Building-With-Private-Repositories|Complete Guide: Building with Private Repositories]]
+- **Main README**: See project root README.md for building from source
 - [KAS Documentation](https://kas.readthedocs.io/en/latest/userguide.html#container-usage)
