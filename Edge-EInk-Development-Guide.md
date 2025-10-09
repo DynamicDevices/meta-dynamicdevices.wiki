@@ -6,11 +6,13 @@
 - **SoC**: i.MX93, **Wireless**: ublox MAYA W2 (IW612), **Power**: MCXC143VFM
 - **Features**: WiFi 6, BT 5.4, 802.15.4, LTE modem, 13" E-ink display
 - **Security**: EdgeLock Enclave (ELE) enabled for secure functionality, Cortex-M33 enabled for co-processing
+- **Power Management**: eink-power-cli utility for MCXC143VFM control
 
 ## Pin Mapping ✅
 - **WiFi SDIO**: USDHC2 (SD2_CLK/CMD/DATA[0-3]), IRQ: GPIO4_IO25, RST: GPIO4_IO26
 - **802.15.4 SPI**: LPSPI3 (GPIO_IO08-11), IRQ: GPIO4_IO27, RST: GPIO4_IO24 ✅ CONFIGURED
 - **Bluetooth UART**: LPUART5 (DAP_TDO/TDI/TCLK/TMS pins)
+- **Power MCU UART**: LPUART7 (/dev/ttyLP2) for MCXC143VFM communication
 
 ## Key Files ✅
 - **DT**: `lmp-device-tree/imx93-jaguar-eink.dts` - Complete rewrite for MAYA W2
@@ -214,6 +216,32 @@ ssh fio@192.168.0.36 "cd /tmp && chmod +x el133uf1_test && sudo ./el133uf1_test 
 - SSH key authentication is more secure than password authentication
 - Passwordless sudo is acceptable for development/testing environments
 - Production deployments should use more restrictive sudo configurations
+
+## Power Management ✅ INTEGRATED
+
+### MCXC143VFM Power Controller
+- **Communication**: LPUART7 (`/dev/ttyLP2`) serial interface
+- **CLI Tool**: `eink-power-cli` / `eink-pmu` for power management
+- **Auto-Install**: Included in all imx93-jaguar-eink builds
+- **Configuration**: Optional `/etc/eink-power-cli.toml`
+
+### Power CLI Usage
+```bash
+# Check power status
+eink-pmu status
+
+# Battery monitoring
+eink-pmu battery
+
+# Power sequencing control
+eink-power-cli --help
+```
+
+### Integration Details
+- **Recipe**: `recipes-devtools/eink-power-cli/eink-power-cli_git.bb`
+- **Source**: `github.com/DynamicDevices/eink-power-cli` (Rust-based)
+- **Machine Feature**: `el133uf1` enables power management features
+- **Dependencies**: Automatically resolved for MCXC143VFM communication
 
 ## Cross-Compilation Requirements ⚠️
 
