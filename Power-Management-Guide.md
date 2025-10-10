@@ -1,7 +1,13 @@
 # E-ink Board Power Management
 
 ## Overview
-Low power consumption and suspend/resume for i.MX93 Jaguar E-ink board.
+Low power consumption, suspend/resume, and power-controlled system lifecycle for i.MX93 Jaguar E-ink board.
+
+## Power-Controlled Lifecycle ✅
+- **eink-restart.service**: Power controller reset via `eink-power-cli board reset`
+- **eink-shutdown.service**: Power controller shutdown via `eink-power-cli board shutdown`  
+- **Integration**: systemd reboot.target, poweroff.target, halt.target
+- **Fallback**: Normal system operation if MCXC143VFM unavailable
 
 ## Device Tree PM ✅
 - **Regulators**: WiFi (MCXC143VFM), BT/802.15.4, LTE power control
@@ -16,6 +22,7 @@ Low power consumption and suspend/resume for i.MX93 Jaguar E-ink board.
 ## Services ✅
 - **WiFi PM**: `wifi-power-management` (IW612 optimization, Wake-on-LAN)
 - **System PM**: Suspend/resume scripts, GPIO wakeup config
+- **Lifecycle**: `eink-restart.service`, `eink-shutdown.service` (MCXC143VFM integration)
 
 ## Hardware ✅
 - **MCXC143VFM**: External power controller, WiFi independent control
@@ -37,11 +44,17 @@ Low power consumption and suspend/resume for i.MX93 Jaguar E-ink board.
 
 ## Testing
 ```bash
+# Power consumption monitoring
 powertop  # Monitor consumption
 systemctl suspend  # Test suspend/resume
 cat /sys/power/wakeup_sources  # Check wakeup sources
+
+# Power-controlled lifecycle
+systemctl reboot   # Test power controller reset
+systemctl poweroff # Test power controller shutdown (⚠️ may require physical wake)
+journalctl -u eink-restart.service  # Check service logs
 ```
 
 ## Status ✅
-- **Complete**: DT config, kernel PM, services, WiFi optimization, wakeup sources
-- **Ready**: Build testing, hardware validation, suspend/resume testing
+- **Complete**: DT config, kernel PM, services, WiFi optimization, wakeup sources, power-controlled lifecycle
+- **Ready**: Build testing, hardware validation, suspend/resume testing, MCXC143VFM integration

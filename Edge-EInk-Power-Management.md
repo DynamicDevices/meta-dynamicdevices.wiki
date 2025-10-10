@@ -1,7 +1,28 @@
 # Edge EInk Board - Power Management Implementation
 
 ## Overview
-Comprehensive power management implementation for the i.MX93 Jaguar E-ink board to optimize low power consumption and provide robust suspend/resume functionality.
+Comprehensive power management implementation for the i.MX93 Jaguar E-ink board including low power consumption, suspend/resume functionality, and power-controlled system lifecycle management.
+
+## Power-Controlled System Lifecycle ✅
+
+### Services
+- **eink-restart.service**: Power-controlled reboot using `eink-power-cli board reset`
+- **eink-shutdown.service**: Power-controlled shutdown using `eink-power-cli board shutdown`
+
+### Triggers
+```bash
+reboot          # → eink-restart.service → MCXC143VFM power cycle reset
+systemctl reboot
+shutdown -h now # → eink-shutdown.service → MCXC143VFM deep power-off  
+poweroff
+halt
+```
+
+### Implementation
+- **Retry Logic**: 5 attempts with 1-second intervals
+- **Fallback**: Normal system operation if power controller fails
+- **Logging**: systemd journal integration
+- **Safety**: Graceful degradation to standard systemd behavior
 
 ## Key Features Implemented
 
