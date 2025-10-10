@@ -58,3 +58,9 @@ journalctl -u eink-restart.service  # Check service logs
 ## Status ✅
 - **Complete**: DT config, kernel PM, services, WiFi optimization, wakeup sources, power-controlled lifecycle
 - **Ready**: Build testing, hardware validation, suspend/resume testing, MCXC143VFM integration
+
+## Pre-commit Hook Status ✅
+- **Link Checker**: Automatically runs before each commit
+- **Structure**: GitHub wiki compatible (all files in root)
+- **Warnings**: 22 remaining (mostly missing reference pages)
+
