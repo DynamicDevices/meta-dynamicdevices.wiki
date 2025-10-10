@@ -1,7 +1,7 @@
 # Development Environment Setup
 
 **⏱️ Time Required:** 15-30 minutes  
-**Prerequisites:** Board validated from [[02-First-Boot-Validation|02-First-Boot-Validation.md]]
+**Prerequisites:** Board validated from [[Quick-Start-02-First-Boot-Validation|02-First-Boot-Validation.md]]
 
 ## 🛠️ Essential Development Tools
 

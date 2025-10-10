@@ -228,10 +228,10 @@ mcumgr -c pmu reset
 
 ## 🔗 **Related Documentation**
 
-- **Hardware:** [[Hardware-Reference/Edge-EInk-Pinout-and-Interfaces|Edge-EInk-Pinout-and-Interfaces]]
+- **Hardware:** [[Hardware-Reference-Edge-EInk-Pinout-And-Interfaces|Edge-EInk-Pinout-and-Interfaces]]
 - **Power Management:** [[Edge-EInk-Power-Management]]
 - **Serial Setup:** [[Development-Setup-Serial-Port-Configuration]]
-- **Troubleshooting:** [[Debugging-And-Troubleshooting]]
+- **Troubleshooting:** [[Development-Workflows-Debugging-and-Troubleshooting]]
 
 ---
 

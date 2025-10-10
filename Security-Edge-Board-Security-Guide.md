@@ -35,7 +35,7 @@ The SSH server can be removed from a built by removing this `IMAGE_FEATURE`.
 - **Security Banner**: Legal notice displayed before login
 - **Connection Limits**: MaxAuthTries=3, MaxSessions=5
 
-For complete details, see: [SSH Security Hardening Documentation](../docs/security/SSH_SECURITY_HARDENING.md)
+For complete SSH security hardening details, see the [Foundries.io Security Documentation](https://docs.foundries.io/latest/reference/security/).
 
 By default an image has the login and password `fio` / `fio` with `sudo` enabled for the `fio` user.
 

@@ -69,7 +69,7 @@ jaguar-[board] login:
 
 ## 🔄 Next Steps
 
-**Board working?** → Continue to [[02-First-Boot-Validation|02-First-Boot-Validation.md]]
+**Board working?** → Continue to [[Quick-Start-02-First-Boot-Validation|02-First-Boot-Validation.md]]
 
 **Issues?** → Check [[Development-Workflows-Debugging-and-Troubleshooting|Debugging and Troubleshooting]]
 

@@ -267,7 +267,7 @@ screen /dev/ttyUSB0 115200
 
 **Build successful?** → Test with [[Testing-And-Validation|Testing-and-Validation.md]]
 
-**Need debugging?** → See [[Debugging-And-Troubleshooting|Debugging-and-Troubleshooting.md]]
+**Need debugging?** → See [[Development-Workflows-Debugging-and-Troubleshooting|Debugging-and-Troubleshooting.md]]
 
 **Want to customize?** → Check [[Feature-Guides-Audio-Development|Feature Guides]] for specific modifications
 

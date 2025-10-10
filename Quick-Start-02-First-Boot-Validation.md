@@ -1,7 +1,7 @@
 # First Boot Validation & Essential Tests
 
 **⏱️ Time Required:** 10-15 minutes  
-**Prerequisites:** Board booted to login prompt from [[01-Board-Setup-Checklist|01-Board-Setup-Checklist.md]]
+**Prerequisites:** Board booted to login prompt from [[Quick-Start-01-Board-Setup-Checklist|01-Board-Setup-Checklist.md]]
 
 ## 🔐 Initial Login
 
@@ -153,7 +153,7 @@ top -n 1                # One-shot process list
 
 ## 🔄 Next Steps
 
-**All tests passed?** → Continue to [[03-Development-Environment-Setup|03-Development-Environment-Setup.md]]
+**All tests passed?** → Continue to [[Quick-Start-03-Development-Environment-Setup|03-Development-Environment-Setup.md]]
 
 **Need to customize?** → See [[Development-Workflows-Building-and-Flashing|Building and Flashing]]
 

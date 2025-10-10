@@ -27,7 +27,7 @@ This wiki provides **engineer-focused documentation** for Dynamic Devices Edge C
 | Workflow | Frequency | Purpose |
 |----------|-----------|---------|
 | [[Development-Workflows-Building-and-Flashing|Building-and-Flashing]] | Daily | Core development cycle |
-| [[Development-Workflows-Board-Programming-with-Foundries-Builds|Board-Programming-with-Foundries-Builds]] | Daily | Use pre-built images |
+| [[Development-Workflows-Board-Programming-With-Foundries-Builds|Board-Programming-with-Foundries-Builds]] | Daily | Use pre-built images |
 | [[Testing-And-Validation]] | Per feature | Validate functionality |
 | [[Development-Workflows-Debugging-and-Troubleshooting|Debugging-and-Troubleshooting]] | As needed | Fix problems fast |
 | [[Development-Workflows-Boot-Profiling-Guide|Boot-Profiling-Guide]] | Optimization | Performance tuning |
@@ -120,7 +120,7 @@ This wiki provides **engineer-focused documentation** for Dynamic Devices Edge C
 - **Boot Issues:** [[Development-Workflows-Debugging-and-Troubleshooting|Debugging-and-Troubleshooting]]
 - **Hardware Issues:** [[Hardware-Reference-Troubleshooting]]
 - **Serial Port Issues:** [[Development-Setup-Serial-Port-Configuration]]
-- **Registration Issues:** [[Troubleshooting:-(Re‐|Troubleshooting Registration]]registering-with-Foundries.io.md)
+- **Registration Issues:** [[Troubleshooting-Foundries-Registration|Troubleshooting Registration]]
 - **Performance Issues:** [[Development-Workflows-Boot-Profiling-Guide|Boot-Profiling-Guide]]
 
 ### Contact Support
@@ -133,7 +133,7 @@ This wiki provides **engineer-focused documentation** for Dynamic Devices Edge C
 ## 📋 **Engineer's Workflow Checklist**
 
 ### New Project Setup (First Time)
-- [ ] Complete [[Quick-Start-|Quick-Start]] guides (30 minutes)
+- [ ] Complete [[Quick-Start-01-Board-Setup-Checklist|Quick-Start]] guides (30 minutes)
 - [ ] Read hardware reference for your board (10 minutes)  
 - [ ] Set up [[Quick-Start-03-Development-Environment-Setup|development environment]] (15 minutes)
 - [ ] Test [[Development-Workflows-Building-and-Flashing|build and flash]] workflow (30 minutes)
@@ -145,7 +145,7 @@ This wiki provides **engineer-focused documentation** for Dynamic Devices Edge C
 - [ ] [[Development-Workflows-Debugging-and-Troubleshooting|Debug issues]] if needed
 
 ### Feature Integration
-- [ ] Check [[Feature-Guides-|Feature-Guides]] for your specific needs
+- [ ] Check [[Feature-Guides-Audio-Development|Feature-Guides]] for your specific needs
 - [ ] Follow integration guide step-by-step
 - [ ] Validate with [[Testing-And-Validation|testing procedures]]
 
@@ -155,15 +155,15 @@ This wiki provides **engineer-focused documentation** for Dynamic Devices Edge C
 
 | I want to... | Go to... |
 |---------------|----------|
-| **Get my board working** | [[Quick-Start-|Quick-Start]] |
+| **Get my board working** | [[Quick-Start-01-Board-Setup-Checklist|Quick-Start]] |
 | **Build and program** | [[Development-Workflows-Building-and-Flashing|Building-and-Flashing]] |
-| **Find a GPIO pin** | [[Hardware-Reference-|Hardware-Reference]] |
+| **Find a GPIO pin** | [[Hardware-Reference-Edge-EInk-Board|Hardware-Reference]] |
 | **Add audio support** | [[Feature-Guides-Audio-Development|Audio-Development]] |
 | **Fix boot problems** | [[Development-Workflows-Debugging-and-Troubleshooting|Debugging-and-Troubleshooting]] |
 | **Set up WiFi** | [[Feature-Guides-Wireless-Configuration|Wireless-Configuration]] |
 | **Optimize performance** | [[Development-Workflows-Boot-Profiling-Guide|Boot-Profiling-Guide]] |
-| **Deploy to production** | [[Advanced-Topics-|Advanced-Topics]] |
+| **Deploy to production** | [[Advanced-Topics-Ci-Cd-Setup-Guide|Advanced-Topics]] |
 
 ---
 
-**💡 Pro Tip:** Bookmark the [[Hardware-Reference-|Hardware-Reference]] and [[Development-Workflows-|Development-Workflows]] sections - you'll use them daily!
+**💡 Pro Tip:** Bookmark the [[Hardware-Reference-Edge-EInk-Board|Hardware-Reference]] and [[Development-Workflows-Building-and-Flashing|Development-Workflows]] sections - you'll use them daily!

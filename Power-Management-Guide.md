@@ -64,3 +64,4 @@ journalctl -u eink-restart.service  # Check service logs
 - **Structure**: GitHub wiki compatible (all files in root)
 - **Warnings**: 22 remaining (mostly missing reference pages)
 
+Test commit with broken links

@@ -334,7 +334,7 @@ When enabled, the board will appear as "Jaguar Sentai USB Audio" on the host com
 
 ## 🔄 Next Steps
 
-**Basic audio working?** → Try [[Wireless-Configuration|Wireless-Configuration.md]] for Bluetooth audio
+**Basic audio working?** → Try [[Feature-Guides-Wireless-Configuration|Wireless-Configuration.md]] for Bluetooth audio
 
 **Need custom processing?** → See [[Advanced-Topics-Cm33-Firmware-Guide|Advanced Topics]] for DSP development
 
