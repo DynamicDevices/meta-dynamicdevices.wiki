@@ -453,3 +453,152 @@ ___________
 - **Hot Plugging**: Do not connect/disconnect probes while system is powered
 
 For questions or issues, contact the software team with test results and oscilloscope captures.
+
+---
+
+# Sentai Production Test Script
+
+**Board:** imx8mm-jaguar-sentai  
+**Target:** Manufacturing validation and production testing  
+**Audience:** Manufacturing technicians
+
+## Overview
+
+The `production-test.sh` script is a comprehensive production validation tool for the Sentai board. It performs hardware validation tests and verifies Foundries.io platform registration before securing the device for customer deployment.
+
+## Usage
+
+### Basic Usage
+
+```bash
+# Run production test (requires root privileges)
+sudo production-test.sh
+```
+
+### Command Line Options
+
+```bash
+# Show help message
+sudo production-test.sh --help
+
+# Debug mode: Ignore container stop errors
+sudo production-test.sh --ignore-container-errors
+```
+
+### Command Line Options
+
+- `--ignore-container-errors`: Debug mode that ignores errors when stopping containers. **Use only for troubleshooting** - normal operation requires containers to stop successfully to verify Foundries platform registration.
+- `-h, --help`: Display usage information and exit.
+
+## Container Stop Behavior
+
+### Normal Operation (Default)
+
+By default, the script **requires** the Sentai application container to stop successfully. This is a critical validation step because:
+
+- **Foundries Registration Verification**: A running container indicates the unit has successfully registered with the Foundries.io platform
+- **Production Readiness**: Container deployment confirms the device is ready for customer deployment
+- **Quality Assurance**: Ensures the device has completed the full registration and deployment process
+
+If the container cannot be stopped, the script will:
+1. Display an error message explaining the issue
+2. Indicate that the unit may not have registered with Foundries platform
+3. Exit with error code 1
+4. Provide instructions for using debug mode if needed
+
+**Error Message Example:**
+```
+ERROR: Failed to stop Sentai container 'sentaispeaker-SentaiSpeaker-1'
+This indicates the unit may not have registered with the Foundries platform.
+Container must be running for registration to succeed.
+
+If you need to debug this issue, use --ignore-container-errors flag:
+  sudo production-test.sh --ignore-container-errors
+```
+
+### Debug Mode
+
+Use the `--ignore-container-errors` flag **only for troubleshooting** when:
+- Investigating registration issues
+- Testing on development units
+- Debugging container deployment problems
+
+**Warning**: Debug mode bypasses the critical Foundries registration check. Do not use in production validation unless investigating a specific issue.
+
+```bash
+# Debug mode - ignores container stop errors
+sudo production-test.sh --ignore-container-errors
+```
+
+When debug mode is active, the script will:
+- Attempt to stop the container (errors are ignored)
+- Display a debug message indicating errors are being ignored
+- Continue with the rest of the production test
+
+## Test Sequence
+
+The production test script performs the following validation steps:
+
+1. **Container Stop Verification** - Verifies Foundries platform registration
+2. **Board Information** - Records board serial and hardware details
+3. **LED Testing** - Validates RGBW LED functionality
+4. **Humidity Sensor Testing** - Verifies environmental sensor operation
+5. **STUSB4500 Programming** - Programs USB-C power delivery controller
+6. **Button Input Testing** - Validates GPIO button functionality
+7. **Audio Testing** - Comprehensive audio playback and recording validation
+8. **Bluetooth BLE Testing** - Validates wireless connectivity
+9. **Radar Testing** - Presence detection sensor validation
+10. **Device Securing** - Final security configuration (one-time operation)
+
+## Prerequisites
+
+- Manufacturing image flashed to board
+- Board powered and accessible
+- Root/sudo access required
+- All hardware components connected and functional
+
+## Important Notes
+
+⚠️ **CRITICAL**: The manufacturing image must **NOT** be released to customers without running the security step (step 9) which:
+- Sets secure password for `fio` user
+- Enables firewall
+- Disables production WiFi connection
+- Marks device as production-ready
+
+⚠️ **One-Time Operation**: The device securing step (step 9) can only be performed once. Ensure all tests pass before proceeding.
+
+## Troubleshooting
+
+### Container Stop Fails (Normal Mode)
+
+**Symptom**: Script exits with "Failed to stop Sentai container" error
+
+**Possible Causes**:
+1. Device has not registered with Foundries.io platform
+2. Container deployment has not completed
+3. Network connectivity issues preventing registration
+4. Foundries.io factory configuration issues
+
+**Resolution Steps**:
+1. Check device registration status in Foundries.io portal
+2. Verify network connectivity
+3. Check container status: `docker ps -a`
+4. Review Foundries.io logs: `journalctl -u aktualizr-lite`
+5. If investigating, use debug mode: `sudo production-test.sh --ignore-container-errors`
+
+### Container Not Running
+
+**Symptom**: Container stop succeeds but container was not running
+
+**Expected Behavior**: This is normal if the device has not yet registered with Foundries.io. The script will continue with hardware tests.
+
+**Note**: For production validation, the container should be running to confirm successful registration and deployment.
+
+## Test Completion
+
+Upon successful completion:
+- Creates `/etc/.production-test-successful` marker file
+- Plays completion audio tone
+- Device is ready for customer deployment (after securing step)
+
+For questions or issues, contact the software team with test results and error messages.
